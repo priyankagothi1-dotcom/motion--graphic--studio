@@ -14,6 +14,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 const W = 1080, H = 1920, FPS = 30, DUR = 18;
 const BEAT = 0.5;                       // 120 BPM
 const CUTS = [3, 6, 9, 12, 15];
+const CLEAN = new URLSearchParams(location.search).has('clean');   // raw B-roll: no text, HUD or transition FX
 
 // ---------- helpers ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -62,10 +63,10 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const fx = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uFlash: { value: 0 }, uRGB: { value: 0 }, uZoom: { value: 0 },
-              uTime: { value: 0 }, uFade: { value: 0 }, uVig: { value: 0.55 } },
+              uTime: { value: 0 }, uFade: { value: 0 }, uVig: { value: 0.55 }, uGrain: { value: 0.05 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float uFlash, uRGB, uZoom, uTime, uFade, uVig; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float uFlash, uRGB, uZoom, uTime, uFade, uVig, uGrain; varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
     vec3 rgb(vec2 uv){ vec2 c = uv - 0.5; vec2 d = c * uRGB * (0.6 + length(c));
       return vec3(texture2D(tDiffuse, uv + d).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - d).b); }
@@ -76,7 +77,7 @@ const fx = new ShaderPass({
       float d = length((vUv - 0.5) * vec2(1.0, 1.3));
       col *= 1.0 - uVig * smoothstep(0.35, 0.95, d);
       col += uFlash;
-      col += (hash(vUv * vec2(1080.0, 1920.0) + fract(uTime) * 91.0) - 0.5) * 0.05;
+      col += (hash(vUv * vec2(1080.0, 1920.0) + fract(uTime) * 91.0) - 0.5) * uGrain;
       col *= 1.0 - uFade;
       gl_FragColor = vec4(col, 1.0);
     }`,
@@ -465,8 +466,15 @@ window.__render = (t) => {
   fx.uniforms.uRGB.value = rgbAmt;
   fx.uniforms.uTime.value = t;
   fx.uniforms.uFade.value = clamp((t - 17.4) / 0.55) + (1 - clamp(t / 0.25)) * 0.6;
-  updateWords(t);
-  updateHud(t, cur.s.label);
+  if (CLEAN) {
+    fx.uniforms.uFlash.value = 0; fx.uniforms.uZoom.value = 0; fx.uniforms.uRGB.value = 0.0015;
+    fx.uniforms.uFade.value = 0; fx.uniforms.uGrain.value = 0; fx.uniforms.uVig.value = 0.35;
+    bloom.strength = 0.5 + 0.15 * beat;
+    ui.style.display = 'none';
+  } else {
+    updateWords(t);
+    updateHud(t, cur.s.label);
+  }
   composer.render();
 };
 // warm up every scene once so shaders compile before frame capture

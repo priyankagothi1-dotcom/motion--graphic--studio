@@ -26,3 +26,10 @@ cd reel && npm ci && ./build.sh
 ```
 
 Edit the words in the `word(...)` calls near the bottom of `reel/main.js`, the handle in the `HUD` section, and the 3D monogram in `sceneLogo`.
+
+## Raw B-roll
+
+`renders/raw/` has each 3D scene on its own with no text, HUD, flashes or music, ready to re-edit:
+`01-origin-particle-knot.mp4`, `02-velocity-neon-tunnel.mp4`, `03-waveform-block-grid.mp4`,
+`04-liquid-chrome-blob.mp4` (3 s each) and `05-identity-sp-logo.mp4` (6 s), plus `soundtrack-120bpm.wav`.
+Re-render them with `QUERY='?clean' node render.js <dir> 0 540`.

@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGE ERROR', e.message));
   page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
-  await page.goto(`http://localhost:${port}/index.html`);
+  await page.goto(`http://localhost:${port}/index.html${process.env.QUERY || ''}`);   // QUERY='?clean' renders raw B-roll
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 300000 });
   const t0 = Date.now();
   for (let f = +start; f < +end; f += +step) {
