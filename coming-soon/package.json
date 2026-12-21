@@ -1,0 +1,12 @@
+{
+  "name": "nothing-more-coming-soon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coming-soon teaser reel for Nothing More (homemade butters, oils, organics)",
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "three": "^0.170.0"
+  }
+}
