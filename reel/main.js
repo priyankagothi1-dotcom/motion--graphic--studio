@@ -278,7 +278,7 @@ function sceneBlob() {
 function sceneLogo(font) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(C.bg);
   const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 300);
-  const tg = new TextGeometry('MGS', { font, size: 1.15, depth: 0.45, curveSegments: 12, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.045, bevelSegments: 6 });
+  const tg = new TextGeometry('SP', { font, size: 1.45, depth: 0.55, curveSegments: 12, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.045, bevelSegments: 6 });
   tg.center();
   const logo = new THREE.Mesh(tg, chrome({ iridescence: 0.5, iridescenceIOR: 1.4 }));
   const logoGroup = new THREE.Group(); logoGroup.add(logo); scene.add(logoGroup);
@@ -306,7 +306,7 @@ function sceneLogo(font) {
       for (let i = 0; i < NS; i++) {
         const d = sd[i], k = easeOutExpo(clamp((lt - d.delay) / 1.1));
         const a = d.a + lt * 0.35, rr = d.rr + burst * 10 * d.out;
-        const tx = Math.cos(a) * rr, ty = Math.sin(a) * rr * 0.98 + lift * 1.6, tz = d.zz + Math.sin(a * 3 + lt) * 0.15;
+        const tx = Math.cos(a) * rr, ty = Math.sin(a) * rr * 0.98 + lift * 2.1, tz = d.zz + Math.sin(a * 3 + lt) * 0.15;
         v.set(lerp(d.sx, tx, k), lerp(d.sy, ty, k), lerp(d.sz, tz, k));
         e.set(d.spin + lt * 2, d.spin * 0.5 + lt * 1.5, 0); q.setFromEuler(e);
         const s = (1 - burst * 0.9) * (0.7 + (1 - k) * 0.8);
@@ -317,10 +317,10 @@ function sceneLogo(font) {
       logoGroup.scale.setScalar(Math.max(0.0001, easeOutBack(lIn)));
       logoGroup.rotation.y = -(1 - easeOutCubic(lIn)) * Math.PI * 1.5 + Math.sin(lt * 1.1) * 0.18 * clamp(lt - 1.6) + lift * Math.PI * 2;
       logoGroup.rotation.x = Math.sin(lt * 0.8) * 0.08;
-      logoGroup.position.y = lift * 1.6;
+      logoGroup.position.y = 0.25 + lift * 2.1;
       waves.forEach((m, i) => {
         const p = clamp((lt - 3 - i * BEAT) / 1.1);
-        m.visible = p > 0 && p < 1; m.position.y = lift * 1.6;
+        m.visible = p > 0 && p < 1; m.position.y = lift * 2.1;
         m.scale.setScalar(0.5 + easeOutExpo(p) * 7); m.material.opacity = (1 - p) * 0.9;
       });
       const shake = t >= 15 ? Math.exp(-(t - 15) * 6) * 0.15 : 0;
@@ -338,6 +338,7 @@ function word(text, o) {
   const el = document.createElement('div'); el.className = 'word';
   el.style.top = opt.y + 'px'; el.style.fontSize = opt.size + 'px'; el.style.letterSpacing = opt.spacing; el.style.fontWeight = opt.weight;
   if (opt.font) el.style.fontFamily = opt.font;
+  if (opt.lower) el.style.textTransform = 'none';
   const line = document.createElement('span'); line.className = 'line'; el.appendChild(line);
   const chars = [...text].map(ch => {
     const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch === ' ' ? '\u00a0' : ch;
@@ -392,14 +393,16 @@ word('3D THAT', { t0: 9.1, t1: 11.9, y: 420, size: 160, stagger: 0.045 });
 word('STOPS THE', { t0: 9.6, t1: 11.92, y: 1360, size: 120, stagger: 0.04 });
 word('SCROLL', { t0: 10.0, t1: 11.95, y: 1490, size: 170, stagger: 0.05, gradient: GRAD_HOT, glow: 'rgba(255,138,61,0.8)' });
 // Scene 5 / CTA
-word('MOTION GRAPHIC', { t0: 13.0, t1: 14.9, y: 1250, size: 64, anim: 'track', spacing: '0.1em', weight: 800 });
-word('STUDIO', { t0: 13.3, t1: 14.9, y: 1340, size: 64, anim: 'track', spacing: '0.42em', weight: 800, gradient: GRAD_COOL, glow: 'rgba(34,228,255,0.7)' });
-word('FOLLOW', { t0: 15.05, t1: 17.9, y: 1060, size: 210, anim: 'slam', outDur: 0.4 });
-word('FOR MORE', { t0: 15.55, t1: 17.9, y: 1225, size: 130, anim: 'slam', gradient: GRAD_HOT, glow: 'rgba(255,45,149,0.8)', outDur: 0.4 });
+word('SOCIAL', { t0: 13.0, t1: 14.9, y: 1255, size: 96, anim: 'track', spacing: '0.12em', weight: 900 });
+word('PRIYANKA', { t0: 13.3, t1: 14.9, y: 1355, size: 96, anim: 'track', spacing: '0.12em', weight: 900, gradient: GRAD_COOL, glow: 'rgba(34,228,255,0.7)' });
+word('FOLLOW', { t0: 15.05, t1: 17.9, y: 1030, size: 210, anim: 'slam', outDur: 0.4 });
+word('FOR MORE', { t0: 15.55, t1: 17.9, y: 1190, size: 130, anim: 'slam', gradient: GRAD_HOT, glow: 'rgba(255,45,149,0.8)', outDur: 0.4 });
+
+word('@social.priyanka', { t0: 15.9, t1: 17.9, y: 1305, size: 56, anim: 'track', font: MONO, weight: 800, spacing: '0.04em', lower: true, gradient: GRAD_COOL, glow: 'rgba(34,228,255,0.7)', outDur: 0.4 });
 
 // ---------- HUD ----------
 function el(tag, cls, css, html = '') { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css); e.innerHTML = html; ui.appendChild(e); return e; }
-const hudBrand = el('div', 'hud', { left: '80px', top: '150px' }, 'MGS<sup style="font-size:14px">®</sup>&nbsp;STUDIO');
+const hudBrand = el('div', 'hud', { left: '80px', top: '150px', textTransform: 'none' }, '@social.priyanka');
 const hudTC = el('div', 'hud', { right: '80px', top: '150px' });
 const hudRec = el('div', 'hud', { right: '80px', top: '195px', fontSize: '20px' }, '<span style="color:#ff2d55">●</span> REC 4K');
 const hudLabel = el('div', 'hud', { left: '80px', top: '1600px' });
@@ -410,7 +413,7 @@ const corners = [[60, 100, 'Top', 'Left'], [60, 100, 'Top', 'Right'], [60, 1700,
   const c = el('div', 'corner', { [h.toLowerCase()]: x + 'px', top: (v === 'Top' ? y : y - 56) + 'px' });
   c.style[`border${v}Width`] = '4px'; c.style[`border${h}Width`] = '4px'; return c;
 });
-const pill = el('div', 'pill', { top: '1330px' }, 'LIKE · SAVE · SHARE');
+const pill = el('div', 'pill', { top: '1380px' }, 'LIKE · SAVE · SHARE');
 const hudEls = [hudBrand, hudTC, hudRec, hudLabel, hudFps, bar, ...corners];
 
 function updateHud(t, label) {

@@ -1,7 +1,7 @@
-# Motion Graphic Studio — 3D reel
+# @social.priyanka — 3D reel
 
 An original 18-second vertical (1080×1920, 30 fps) 3D motion-graphics reel for Instagram Reels, TikTok and Shorts.
-The final video is **`renders/mgs-3d-reel.mp4`**.
+The final video is **`renders/social-priyanka-3d-reel.mp4`**.
 
 ## Shot list (cuts land on the beat, 120 BPM)
 
@@ -11,10 +11,10 @@ The final video is **`renders/mgs-3d-reel.mp4`**.
 | 3–6 s | 02 Velocity | Fly-through of a neon ring tunnel with speed streaks and barrel roll | **IDEAS** / **IN MOTION** |
 | 6–9 s | 03 Waveform | 900-block grid rippling like an audio waveform, orbiting camera | DESIGN → ANIMATE → RENDER |
 | 9–12 s | 04 Liquid | Morphing liquid-chrome iridescent blob with orbiting spheres | **3D THAT STOPS THE SCROLL** |
-| 12–15 s | 05 Identity | 520 shards fly in to ring a 3D chrome “MGS” logotype | MOTION GRAPHIC STUDIO |
-| 15–18 s | CTA | Shockwave burst, logo spin and rise, pulsing rings | **FOLLOW FOR MORE** · LIKE · SAVE · SHARE |
+| 12–15 s | 05 Identity | 520 shards fly in to ring a 3D chrome “SP” monogram | SOCIAL PRIYANKA |
+| 15–18 s | CTA | Shockwave burst, logo spin and rise, pulsing rings | **FOLLOW FOR MORE** · @social.priyanka · LIKE · SAVE · SHARE |
 
-Every cut gets a whip zoom, RGB split and a flash. A camera-viewfinder HUD with timecode and a progress bar runs throughout.
+Every cut gets a whip zoom, RGB split and a flash. A camera-viewfinder HUD with the @social.priyanka handle, timecode and a progress bar runs throughout.
 The soundtrack (`reel/music.py`) is synthesised from scratch, so it is royalty-free.
 
 ## Rebuild
@@ -25,4 +25,4 @@ Needs Node 18+, Python 3 with NumPy, ffmpeg and Playwright Chromium.
 cd reel && npm ci && ./build.sh
 ```
 
-Edit the words in the `word(...)` calls near the bottom of `reel/main.js`, and the brand text in the `HUD` section and `sceneLogo`.
+Edit the words in the `word(...)` calls near the bottom of `reel/main.js`, the handle in the `HUD` section, and the 3D monogram in `sceneLogo`.

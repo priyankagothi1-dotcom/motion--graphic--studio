@@ -3,7 +3,7 @@
 # Usage: reel/build.sh [output.mp4]
 set -euo pipefail
 cd "$(dirname "$0")"
-OUT="${1:-../renders/mgs-3d-reel.mp4}"
+OUT="${1:-../renders/social-priyanka-3d-reel.mp4}"
 WORK="$(mktemp -d)"
 [ -d node_modules ] || npm ci
 node render.js "$WORK/frames" 0 180 & node render.js "$WORK/frames" 180 360 & node render.js "$WORK/frames" 360 540 & wait
