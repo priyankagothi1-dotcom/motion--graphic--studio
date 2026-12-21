@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Motion Graphic Studio — Reel</title>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #05040a; }
+  canvas { position: absolute; inset: 0; }
+  #ui { position: absolute; inset: 0; pointer-events: none; color: #fff;
+        font-family: 'Inter Display', 'Inter', sans-serif; }
+  .word { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900;
+          text-transform: uppercase; line-height: 0.92; white-space: nowrap; will-change: transform; }
+  .line { display: inline-block; overflow: hidden; padding: 0.08em 0.04em; margin: -0.08em 0; vertical-align: top; }
+  .ch { display: inline-block; will-change: transform; }
+  .hud { position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600;
+         letter-spacing: 0.18em; color: rgba(255,255,255,0.78); text-transform: uppercase; }
+  .corner { position: absolute; width: 56px; height: 56px; border: 0 solid rgba(255,255,255,0.7); }
+  #bar { position: absolute; left: 80px; right: 80px; top: 1548px; height: 4px; background: rgba(255,255,255,0.15); }
+  #barfill { height: 100%; width: 0; background: linear-gradient(90deg, #ff2d95, #7b5cff, #22e4ff); }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); padding: 22px 46px; border-radius: 999px;
+          border: 3px solid rgba(255,255,255,0.9); font-family: 'JetBrains Mono', monospace; font-weight: 800;
+          font-size: 34px; letter-spacing: 0.2em; white-space: nowrap; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ui"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
