@@ -5,8 +5,15 @@ from film import SHOTS,FPS,ss,s5,HERE
 W,H=1080,1920; src,wav,out=sys.argv[1:4]; TOTAL=SHOTS[-1][2]; GREEN=np.array((0x26,0x3D,0x32),np.float32)/255   # BGR of brand green 323D26
 rng=np.random.default_rng(1); GR=[cv2.GaussianBlur(rng.normal(size=(H,W)).astype(np.float32),(0,0),.7) for _ in range(6)]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); VIG=1-.16*ss(.55,1.25,np.hypot((xx/W-.5)*1.5,(yy/H-.5)*1.6))[...,None].astype(np.float32)
+def glide(a,k):   # end of shot D: drift the settled jar onto shot E's framing (k 0..1) with a slight turn, so the dissolve shows one jar
+    h,w=a.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); c=X-w/2; turn=np.clip(1-(c/(.312*w))**6,0,1)      # measured from D_0355 / E_0351 at 724x1286
+    x=(c-k*w*(.0018-.0318*turn))/(1+.0145*k)+w/2; y=(Y-k*(h*.1135+.03*c*turn))/(1+.013*k)
+    return cv2.remap(a,x,y,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+GLIDE=(326,351)
 def load(n,f):
-    a=cv2.imread(f'{src}/{n}_{f:04d}.png',-1).astype(np.float32)/65535; a=cv2.resize(a[...,:3],(W,H),interpolation=cv2.INTER_LANCZOS4); return np.clip(a+.45*(a-cv2.GaussianBlur(a,(0,0),1.3)),0,1)
+    a=cv2.imread(f'{src}/{n}_{f:04d}.png',-1).astype(np.float32)/65535
+    if n=='D' and f>GLIDE[0]: a=glide(a[...,:3],float(s5(*GLIDE,f)))
+    a=cv2.resize(a[...,:3],(W,H),interpolation=cv2.INTER_LANCZOS4); return np.clip(a+.45*(a-cv2.GaussianBlur(a,(0,0),1.3)),0,1)
 def grade(a,f):
     b=cv2.resize(cv2.GaussianBlur(cv2.resize(np.clip(a-.72,0,1),(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),12),(W,H)); a=a+b*.45      # soft bloom
     l=a.mean(-1,keepdims=True); a=l+(a-l)*1.13; a=a*np.array((.975,1.,1.018),np.float32); a=np.clip(a,0,1); a=a+.10*(a*a*(3-2*a)-a); a=a*VIG
