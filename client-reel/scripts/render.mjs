@@ -1,0 +1,6 @@
+// node scripts/render.mjs out.mp4 [scale] [crf] [first-last] : renders the picture; audio is muxed in build.sh
+import {bundle} from '@remotion/bundler'; import {renderMedia,selectComposition} from '@remotion/renderer'; import fs from 'fs'; import path from 'path';
+const root=path.resolve(import.meta.dirname,'..'); const [o,scale='1',crf='10',range]=process.argv.slice(2);
+const d='/opt/pw-browsers'; const ex=process.env.CHROME??(fs.existsSync(d)?fs.readdirSync(d).filter(x=>x.startsWith('chromium_headless_shell-')).map(x=>`${d}/${x}/chrome-headless-shell-linux64/chrome-headless-shell`).find(e=>fs.existsSync(e)):undefined);
+const serveUrl=await bundle({entryPoint:root+'/src/index.ts',publicDir:root+'/public',symlinkPublicDir:true}); const composition=await selectComposition({serveUrl,id:'Reel',browserExecutable:ex}); let l=0;
+await renderMedia({serveUrl,composition,frameRange:range?range.split('-').map(Number):null,codec:'h264',crf:+crf,scale:+scale,outputLocation:o,browserExecutable:ex,concurrency:4,imageFormat:'jpeg',jpegQuality:scale=='1'?97:80,muted:true,pixelFormat:'yuv420p',colorSpace:'bt709',timeoutInMilliseconds:120000,onProgress:({progress})=>{if(progress-l>.1){l=progress;console.log(Math.round(progress*100)+'%')}}}); console.log('done');
