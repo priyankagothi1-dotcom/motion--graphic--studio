@@ -6,7 +6,7 @@ import bpy, mahal
 shot, which, out = sys.argv[1:4]
 W, H, spp, a, b, st = map(int, sys.argv[4:10])
 S = importlib.import_module(shot)
-s = mahal.reset(); doors = mahal.build(s, S.BAYS); mahal.setup_render(s, W, H, spp); cam = mahal.camera(s)
+s = mahal.reset(); doors = mahal.build(s, S.BAYS, getattr(S, 'SET', 'corridor'), getattr(S, 'CARDS', None)) or []; mahal.setup_render(s, W, H, spp); cam = mahal.camera(s)
 n = int(S.FPS * S.DUR)
 for f in range(-1, n + 2):
     q = S.state(f / S.FPS)

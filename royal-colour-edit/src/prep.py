@@ -14,9 +14,10 @@ for y in range(0,H,T):
 S=3; sz=(Wd*S,H*S); up=cv2.resize(up,sz,interpolation=cv2.INTER_AREA); la=cv2.resize(im,sz,interpolation=cv2.INTER_LANCZOS4)
 # product lock: 60% recovered detail / 40% pure resample, low frequencies forced to the original photograph
 yy=np.arange(sz[1])[:,None,None]/S; g=.12+.48*np.clip((yy-330)/60,0,1)   # faces stay the original photograph
-mix=g*up+(1-g)*la; mix+=cv2.GaussianBlur(la-mix,(0,0),4); 
+mix=g*up+(1-g)*la; mix[:,:X0*S]=la[:,:X0*S]; mix[:,X1*S:]=la[:,X1*S:]; mix+=cv2.GaussianBlur(la-mix,(0,0),4); 
 a=cv2.imread(f'{R}/assets/model-masks/{n}.png',0).astype('f4')/255
 a=cv2.resize(a,sz,interpolation=cv2.INTER_CUBIC); a=np.clip((cv2.GaussianBlur(a,(0,0),1.2)-.12)/.8,0,1)
+cv2.imwrite(f'{W}/{n}_full.png',(np.clip(mix,0,1)[...,::-1]*255+.5).astype('u1'))   # for the macro montage
 # keep only the largest component
 k,l,st,_=cv2.connectedComponentsWithStats((a>.3).astype('u1')); m=l==1+np.argmax(st[1:,4]); a*=cv2.dilate(m.astype('u1'),np.ones((25,25)))
 # edge colour: pull foreground colour outward so no beige wall is carried in the soft edge

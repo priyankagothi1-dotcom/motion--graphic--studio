@@ -302,7 +302,7 @@ def joined(objs, coll):
     return link(bpy.data.objects.new('join', me), coll)
 
 
-def build(s, bays=8):
+def build(s, bays=8, kind='corridor', cards=None):
     from mathutils import Matrix as Mx
     SAND = (.63, .405, .235)
     IV = (.74, .59, .435)
@@ -329,13 +329,14 @@ def build(s, bays=8):
 
     X0, X1 = -BAY * 1.5, BAY * (bays - .5) + BAY
     # ---- floors, ceiling, shell
-    box(X0 - 3, X1, -6.3, 1.6, -.12, 0, 'BG', M['marble'], 0)
-    box(X0 - 3, X1, -16, -6.3, -.2, -.02, 'BG', stone('court', SAND, joints=False), 0)
-    box(X0, X1, -6.2, 1.4, 4.7, 4.9, 'BG', M['plain'], 0)
-    for i in range(-1, bays + 1):
-        box((i + .5) * BAY - .12, (i + .5) * BAY + .12, -6, 0, 4.42, 4.7, 'BG', M['band'])
-    box(X0 - .2, X0, -6, 1.5, 0, 4.9, 'BG', M['wall'], 0); box(X1, X1 + .2, -6, 1.5, 0, 4.9, 'BG', M['wall'], 0)
-    box(X0, X1, 1.15, 1.4, 0, 4.9, 'BG', M['back'], 0)
+    if kind == 'corridor':
+        box(X0 - 3, X1, -6.3, 1.6, -.12, 0, 'BG', M['marble'], 0)
+        box(X0 - 3, X1, -16, -6.3, -.2, -.02, 'BG', stone('court', SAND, joints=False), 0)
+        box(X0, X1, -6.2, 1.4, 4.7, 4.9, 'BG', M['plain'], 0)
+        for i in range(-1, bays + 1):
+            box((i + .5) * BAY - .12, (i + .5) * BAY + .12, -6, 0, 4.42, 4.7, 'BG', M['band'])
+        box(X0 - .2, X0, -6, 1.5, 0, 4.9, 'BG', M['wall'], 0); box(X1, X1 + .2, -6, 1.5, 0, 4.9, 'BG', M['wall'], 0)
+        box(X0, X1, 1.15, 1.4, 0, 4.9, 'BG', M['back'], 0)
 
     # ---- shared ornament
     ros = joined(rosette(pw, 12, .015, .85), 'BG'); ros.hide_render = True
@@ -357,22 +358,19 @@ def build(s, bays=8):
         return [p, orn, ba, bt]
 
     # ---- niche wall with one niche per saree
-    W, HS, RISE = 1.30, 1.72, .62
-    lw, lh = 1.5, 2.6
-    for i in range(-1, bays + 1):
-        cx = i * BAY
+    def niche(cx, W=1.30, HS=1.72, RISE=.62, BAY=BAY, top=4.7, FZ=2.86, rich=True):
         # the wall itself
-        shape([wall(cx - BAY / 2, cx + BAY / 2, 0, 4.7, arch(cx, W, HS, RISE))], 0, .30, 'BG', M['wall'])
+        shape([wall(cx - BAY / 2, cx + BAY / 2, 0, top, arch(cx, W, HS, RISE))], 0, .30, 'BG', M['wall'])
         # stepped carved surround
         shape([band(arch(cx, W, HS, RISE, off=.155), arch(cx, W, HS, RISE, off=.105))], -.035, .05, 'BG', M['plain'], .01)
         shape([band(arch(cx, W, HS, RISE, off=.11), arch(cx, W, HS, RISE, off=.012))], -.018, .04, 'BG', M['fine'], .004)
-        shape([[(cx - .93, 0), (cx - .93, 2.78), (cx + .93, 2.78), (cx + .93, 0), (cx + .865, 0), (cx + .865, 2.715), (cx - .865, 2.715), (cx - .865, 0)]], -.045, .06, 'BG', M['plain'], .012)
-        shape([wall(cx - .865, cx + .865, 0, 2.715, arch(cx, W, HS, RISE, off=.15))], -.012, .03, 'BG', M['carved'], .003)
-        for sx in (-1, 1): copy(ros, 'BG', (cx + sx * .66, -.02, 2.50), scale=1.25).hide_render = False
+        if rich: shape([[(cx - .93, 0), (cx - .93, 2.78), (cx + .93, 2.78), (cx + .93, 0), (cx + .865, 0), (cx + .865, 2.715), (cx - .865, 2.715), (cx - .865, 0)]], -.045, .06, 'BG', M['plain'], .012)
+        if rich: shape([wall(cx - .865, cx + .865, 0, 2.715, arch(cx, W, HS, RISE, off=.15))], -.012, .03, 'BG', M['carved'], .003)
+        for sx in ((-1, 1) if rich else ()): copy(ros, 'BG', (cx + sx * .66, -.02, 2.50), scale=1.25).hide_render = False
         # frieze
-        box(cx - BAY / 2, cx + BAY / 2, -.05, .02, 2.86, 3.06, 'BG', M['band'], .006)
-        box(cx - BAY / 2, cx + BAY / 2, -.10, .02, 3.18, 3.24, 'BG', M['plain'], .012)
-        copy(friezeP, 'BG', (cx, -.03, 3.06)).hide_render = False
+        box(cx - BAY / 2, cx + BAY / 2, -.05, .02, FZ, FZ + .20, 'BG', M['band'], .006)
+        box(cx - BAY / 2, cx + BAY / 2, -.10, .02, FZ + .32, FZ + .38, 'BG', M['plain'], .012)
+        copy(friezeP, 'BG', (cx, -.03, FZ + .20), scale=(BAY / 2.3, 1, 1)).hide_render = False
         box(cx - BAY / 2, cx + BAY / 2, -.04, .02, 0, .16, 'BG', M['fine'], .01)
         # niche interior: jali screen, glowing plaster behind
         holes, px, pz = [], .098, .098
@@ -380,19 +378,26 @@ def build(s, bays=8):
             for b in range(0, 28):
                 for q in (0, .5):
                     x, z = (a + q) * px, .12 + (b + q) * pz
-                    if abs(x) > .66 or z > 2.62: continue
+                    if abs(x) > W / 2 + .01 or z > HS + RISE + .28: continue
                     R = .0365
                     holes.append([(cx + x + R * (.74 + .26 * abs(cos(2 * th))) * cos(th), z + R * (.74 + .26 * abs(cos(2 * th))) * sin(th)) for th in [2 * pi * k / 20 for k in range(20)]])
-        shape([rect(cx - .72, cx + .72, 0, 2.7)] + holes, .62, .035, 'BG', M['jali'], .004)
-        box(cx - .78, cx - .70, .28, 1.2, 0, 2.9, 'BG', M['wall'], 0); box(cx + .70, cx + .78, .28, 1.2, 0, 2.9, 'BG', M['wall'], 0)
-        box(cx - .78, cx + .78, .28, 1.2, 2.68, 2.9, 'BG', M['wall'], 0)
-        L = bpy.data.lights.new('niche', 'AREA'); L.energy = 6.5; L.size = 1.2; L.size_y = 2.5; L.shape = 'RECTANGLE'; L.color = (1, .78, .54)
-        o = bpy.data.objects.new('niche', L); bpy.data.collections['BG'].objects.link(o); o.location = (cx, .67, 1.35)
+        shape([rect(cx - W / 2 - .07, cx + W / 2 + .07, 0, HS + RISE + .36)] + holes, .62, .035, 'BG', M['jali'], .004)
+        box(cx - W / 2 - .12, cx - W / 2 - .05, .28, 1.2, 0, HS + RISE + .5, 'BG', M['wall'], 0); box(cx + W / 2 + .05, cx + W / 2 + .12, .28, 1.2, 0, HS + RISE + .5, 'BG', M['wall'], 0)
+        box(cx - W / 2 - .12, cx + W / 2 + .12, .28, 1.2, HS + RISE + .34, HS + RISE + .5, 'BG', M['wall'], 0)
+        if kind != 'corridor': box(cx - W / 2 - .12, cx + W / 2 + .12, 1.15, 1.2, 0, HS + RISE + .5, 'BG', M['back'], 0)
+        L = bpy.data.lights.new('niche', 'AREA'); L.energy = 6.5 * W / 1.3; L.size = .92 * W; L.size_y = HS + RISE + .16; L.shape = 'RECTANGLE'; L.color = (1, .78, .54)
+        o = bpy.data.objects.new('niche', L); bpy.data.collections['BG'].objects.link(o); o.location = (cx, .67, (HS + RISE) / 2 + .18)
         o.rotation_euler = (pi / 2, 0, 0); o.visible_camera = False; o.visible_glossy = False
-        L = bpy.data.lights.new('nichef', 'AREA'); L.energy = 9; L.size = .9; L.size_y = .2; L.shape = 'RECTANGLE'; L.color = (1, .84, .66)
-        o = bpy.data.objects.new('nichef', L); bpy.data.collections['BG'].objects.link(o); o.location = (cx, .44, 2.62)
-        # half columns between niches
+        L = bpy.data.lights.new('nichef', 'AREA'); L.energy = 9 * W / 1.3; L.size = .7 * W; L.size_y = .2; L.shape = 'RECTANGLE'; L.color = (1, .84, .66)
+        o = bpy.data.objects.new('nichef', L); bpy.data.collections['BG'].objects.link(o); o.location = (cx, .44, HS + RISE + .28)
+    def moved(d, fn, *a, **k):   # build a module, then place it
+        C = bpy.data.collections['BG'].objects; old = set(C); fn(*a, **k)
+        for o in set(C) - old: o.location = o.location + Vector(d)
     P = pillar(.105, 2.86, 'BG')
+    if kind == 'corridor':
+        for i in range(-1, bays + 1): niche(i * BAY)
+    else:
+        import sets; return sets.make(kind, s, dict(globals(), **locals()), cards)
     for i in range(-1, bays + 1):
         for o in P: copy(o, 'BG', ((i + .5) * BAY, -.02, 0))
     for o in P: o.location = (-BAY * 1.5, -.02, 0)
@@ -478,21 +483,22 @@ def build(s, bays=8):
     o = bpy.data.objects.new('vest', L); bpy.data.collections['BG'].objects.link(o); o.location = (3, -4.4, 4.38); o.visible_camera = False; o.visible_glossy = False
 
     # ---- shadow / reflection stand-ins for the models (never seen by camera)
-    for i in range(bays): standin(i)
+    for i in range(bays): standin(i, i * BAY, CARD_Y, 0)
     return doors
 
 
-def curtain(mat):
+def curtain(mat, tied=True):
     vs, fs, nx, nz = [], [], 110, 90
     H, T = 4.35, 1.25
     for j in range(nz + 1):
         z = H * j / nz
         g = math.exp(-((z - T) / (.85 if z > T else .42)) ** 2)
-        wd = .52 * (1 - .70 * g) * (1 - .42 * (z < T) * (1 - g))
+        g *= tied
+        wd = .52 * (1 - .70 * g) * (1 - .42 * tied * (z < T) * (1 - g))
         for i in range(nx + 1):
             u = i / nx
             ph = u * 2 * pi * 7.5 + .5 * sin(z * 2.1)
-            amp = .034 * (1 - .35 * g) * (1 + .25 * sin(u * 9 + 1))
+            amp = (.034 if tied else .045) * (1 - .35 * g) * (1 + .25 * sin(u * 9 + 1))
             x = u * wd
             z_ = z - .10 * g * (1 - u) * (z > T)   # folds sag towards the tie
             vs.append((x + .010 * sin(ph * 1.7 + 1), amp * sin(ph) + .012 * sin(ph * 2.3 + z * 3), max(.004, z_ + .004)))
@@ -537,13 +543,13 @@ def door(sx, M, pd, pb, rosette, joined):
     return e
 
 
-def standin(i):
+def standin(i, x, y, z):
     x0, z1 = -CX * PX, HEM * PX
     vs = [(x0, 0, z1 - 1536 * PX), (x0 + 1024 * PX, 0, z1 - 1536 * PX), (x0 + 1024 * PX, 0, z1), (x0, 0, z1)]
     o = mesh('standin', vs, [(0, 1, 2, 3)], 'BG', None, False)
     uv = o.data.uv_layers.new()
     for l, c in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))): l.uv = c
-    o.location = (i * BAY, CARD_Y, 0)
+    o.location = (x, y, z)
     m = Mat('standin'); t = m.t
     im = m.n('ShaderNodeTexImage'); im.image = bpy.data.images.load(f'{ROOT}/assets/original-sarees/{NAMES[i]}.png')
     al = m.n('ShaderNodeTexImage'); al.image = bpy.data.images.load(f'{ROOT}/assets/model-masks/{NAMES[i]}.png'); al.image.colorspace_settings.name = 'Non-Color'
@@ -553,7 +559,7 @@ def standin(i):
     o.data.materials.append(m.m); o.visible_camera = False
     # volume under the skirt: gives a believable contact shadow
     b = lathe('skirt', [(.285, .004), (.25, .3), (.17, .95), (.17, 1.3), (.07, 1.55)], 'BG', None, 32)
-    b.scale = (1, .55, 1); b.location = (i * BAY + .01, CARD_Y + .15, 0)
+    b.scale = (1, .55, 1); b.location = (x + .01, y + .15, z)
     k = Mat('skirt'); b.data.materials.append(k.done(Base_Color=(.12, .07, .06, 1), Roughness=1))
     b.visible_camera = False; b.visible_glossy = False
 
@@ -574,6 +580,7 @@ def layer(s, which):
     vl = s.view_layers[0]; other = 'BG' if which == 'FG' else 'FG'
     vl.layer_collection.children[which].indirect_only = False
     vl.layer_collection.children[other].indirect_only = True
+    s.render.film_transparent = which == 'FG'
 
 
 def camera(s):
