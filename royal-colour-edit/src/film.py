@@ -60,7 +60,7 @@ class Shot:
     def frame(s,g):                       # g = film frame
         S=s.S; f=g-round(s.T0*FPS); t=f/FPS; q=S.state(t); a,b=S.state(t-.21/FPS),S.state(t+.21/FPS)
         mv=np.hypot(a['cam'][0]-b['cam'][0],a['cam'][2]-b['cam'][2])+.3*abs(a['cam'][1]-b['cam'][1]); px=mv*q['lens']/36*1920/max(2,-.38-q['cam'][1] if S.__name__!='arches' else 4)
-        nb=1+min(4,int(px/3)); sub=lambda n:[(-.21+.42*(j+.5)/n)/FPS if n>1 else 0 for j in range(n)]
+        nb=1+min(15,int(px/3)); sub=lambda n:[(-.21+.42*(j+.5)/n)/FPS if n>1 else 0 for j in range(n)]
         out=sum(s.bg(t+e) for e in sub(nb))/nb; out=grade(out)
         out=cv2.resize(out,(W,H),interpolation=cv2.INTER_CUBIC) if W!=BW else out
         amb=cv2.GaussianBlur(cv2.resize(out,(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),3)
