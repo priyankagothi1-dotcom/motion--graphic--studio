@@ -51,7 +51,7 @@ def warp(k,q):
         Z=cv2.remap(z,u,v,cv2.INTER_NEAREST,borderMode=cv2.BORDER_REPLICATE)
     return cv2.remap(c,u,v,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).clip(0,1),np.exp(-np.abs(Z-Zs)*12)[...,None]
 def grade(c):   # architecture only: sandstone towards ivory/champagne. Never applied to the sarees.
-    g=c@np.float32([.114,.587,.299]); return (g[...,None]+(c-g[...,None])*.80)*np.float32([1.03,1.0,.985])
+    g=c@np.float32([.114,.587,.299]); return (g[...,None]+(c-g[...,None])*.95)*np.float32([1.035,1.005,.975])
 def background(t):
     f=t*S.FPS; a=int(f//KEY)*KEY; w=min(1,max(0,(f-a)/KEY)); q=S.state(t)
     if w<1e-3: return warp(a,q)[0]
