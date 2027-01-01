@@ -7,7 +7,7 @@ C=ROOT+'/cache/'
 GR={ # exposure, wb(r,g,b), contrast, green-to-olive strength
  'A':(1.03,(1.03,1,.95),.9,.42),'B':(1.02,(1.05,1,.92),.95,.45),'C':(1.02,(1.05,1,.92),.95,.45),'D':(1.06,(1.05,1,.93),.9,.5),'E':(1.05,(1.045,1,.93),.9,.55),'F':(1.05,(1.045,1,.93),.9,.55),
  'P':(.98,(1.05,1,.86),1.0,0),'Q':(1.12,(1.16,1.0,.60),1.0,0),'R':(1.55,(1.0,1,.95),.9,.35),
- 'G':(1.14,(1.03,1,.94),.85,.45),'J':(.86,(1.05,1,.97),1.0,.80),'K':(.90,(1.04,1,.99),1.0,.78),'L':(1.07,(1.045,1,.93),.9,.55),'M':(.92,(1.03,1,.97),1.0,.78)}
+ 'G':(1.14,(1.03,1,.94),.85,.45),'J':(.86,(1.05,1,.97),1.0,.80),'K':(.94,(1.04,1,.99),1.0,.78),'L':(1.07,(1.045,1,.93),.9,.55),'M':(.92,(1.03,1,.97),1.0,.78)}
 LW=np.array([.2627,.678,.0593],np.float32)
 def grade(x,s):
     ex,wb,ct,gs=GR[s]; x=x*(np.array(wb,np.float32)*ex); L=(x@LW)[...,None]
@@ -85,15 +85,15 @@ def wall(img,p,k):
     H,W=img.shape[:2]; q=2; w,h=W//q,H//q; L=leafwall(); n=L.shape[0]; sc=2350/n*k/q; a=np.radians(-58); c,s=np.cos(a)*sc,np.sin(a)*sc; acc=np.zeros((h,w,4),np.float32); N=9
     for j in range(N):
         d=(-3150+(p+(j/N-.5)*.035)*6300)*k/q; cx,cy=w/2+np.cos(a)*d,h/2+np.sin(a)*d; acc+=cv2.warpAffine(L,np.array([[c,-s,cx-c*n*.75+s*n/2],[s,c,cy-s*n*.75-c*n/2]]),(w,h))/N
-    acc[...,:3]*=acc[...,3:]>0; over(img,cv2.resize(acc,(W,H),interpolation=cv2.INTER_LINEAR))
+    over(img,cv2.resize(acc,(W,H),interpolation=cv2.INTER_LINEAR))
 def ink(img,a,col=IVORY,shadow=.35,k=1):
     """set type into the picture: soft contact shadow, slight pick-up of scene light"""
     if a.max()<=0: return
     H,W=a.shape
     if shadow: q=4; s=cv2.GaussianBlur(cv2.resize(a,(W//q,H//q),interpolation=cv2.INTER_AREA),(0,0),9*k/q*1.6); img*=1-np.clip(cv2.resize(s,(W,H))*shadow*1.8,0,.55)[...,None]
     img*=(1-a*.97)[...,None]; img+=(a*.97)[...,None]*col
-def lower(img,amt,y0=.60):
-    H=img.shape[0]; g=ss(y0,.86,np.arange(H,dtype=np.float32)/H)*amt; img*=(1-g[:,None,None]*np.array([.92,.88,1.0],np.float32))
+def lower(img,amt,y0=.64):
+    H=img.shape[0]; g=ss(y0,.80,np.arange(H,dtype=np.float32)/H)*amt; img*=(1-g[:,None,None]*np.array([.92,.88,1.0],np.float32))
 def sheen(img,mask,p,k,amt=.35):
     if not 0<p<1: return
     H,W=img.shape[:2]; X,Y=np.meshgrid(np.arange(W,dtype=np.float32)/k,np.arange(H,dtype=np.float32)/k); d=X+.45*Y; c=300+p*2000; img+=(np.exp(-((d-c)/85)**2)*mask*amt)[...,None]*np.array([1,.93,.78],np.float32)*np.clip(img+.15,0,1)
@@ -124,27 +124,27 @@ def tT(s,i,V):   # track in plate space then camera
 # ------------------------------------------------------------------ scenes
 def sc_A(t,W,H,k):
     img,m,V,i=base('A',t,W,H); sun(img,t,.20); a=np.zeros((H,W),np.float32); T=tT('A',i,V)
-    text(a,k,'It started',452,742,128,SERIF,t,1.15,4.55,tr=(-.02,.015),T=T,stag=.055,d=1.0); text(a,k,'with her.',590,852,128,ITAL,t,1.75,4.55,tr=(-.02,.015),T=T,stag=.055,d=1.0)
-    occ=np.clip(m[...,1]*1.1,0,1); ink(img,a*(1-occ),shadow=.50,k=k)         # type sits on the garden wall, behind mother & daughter
-    o=eio(np.clip((t+.55)/3.0,0,1)); o2=eio(np.clip((t+.35)/3.4,0,1))
+    text(a,k,'It started',440,822,138,SERIFM,t,.75,4.55,tr=(-.02,.015),T=T,stag=.055,d=1.0); text(a,k,'with her.',560,934,138,ITAL,t,1.35,4.55,tr=(-.02,.015),T=T,stag=.055,d=1.0)
+    occ=np.clip(m[...,1]*1.1,0,1); ink(img,a*(1-occ)*.93,OLIVE*.9,0,k)         # type sits on the garden wall, behind mother & daughter
+    o=eio(np.clip((t+.65)/2.7,0,1)); o2=eio(np.clip((t+.45)/3.0,0,1))
     fg_palm(img,t,k,[(1,-200-1000*o,1180+160*o,-8-14*o,1.9),(0,1290+1000*o2,1480+200*o2,16+14*o2,1.7)],10,.8); return img
-def cap(img,k,t,lines,y,t0,t1,size=62,lh=70,f=SERIF,stag=.022,gap=.35):
+def cap(img,k,t,lines,y,t0,t1,size=70,lh=76,f=SERIFM,stag=.022,gap=.35):
     a=np.zeros(img.shape[:2],np.float32)
     for j,l in enumerate(lines): text(a,k,l[0],540,y+j*lh,l[2] if len(l)>2 else size,l[1] if len(l)>1 and l[1] else f,t,t0+j*gap,t1,tr=(.0,.012),stag=stag,d=.75)
     ink(img,a,shadow=.55,k=k)
 def sc_B(t,W,H,k):
-    img,m,V,i=base('B',t,W,H); sun(img,t,.24,ox=.2); lower(img,.55*ss(5.0,5.5,t)); cap(img,k,t,[('Nothing More didn’t begin',),('with a business idea.',)],1385,5.1,7.25); return img
+    img,m,V,i=base('B',t,W,H); sun(img,t,.24,ox=.2); lower(img,.55*ss(5.0,5.5,t)); cap(img,k,t,[('Nothing More didn’t begin',),('with a business idea.',)],1498,5.1,7.25); return img
 def sc_C(t,W,H,k):
-    img,m,V,i=base('C',t,W,H); sun(img,t,.24,ox=.2); lower(img,.55*(1-.0*t)); cap(img,k,t,[('Nothing More didn’t begin',),('with a business idea.',)],1385,5.1,7.25); cap(img,k,t,[('It began with her.',ITAL,80)],1420,7.95,11.5); return img
+    img,m,V,i=base('C',t,W,H); sun(img,t,.24,ox=.2); lower(img,.55*(1-.0*t)); cap(img,k,t,[('Nothing More didn’t begin',),('with a business idea.',)],1498,5.1,7.25); cap(img,k,t,[('It began with her.',ITAL,92)],1540,7.95,11.5); return img
 def sc_D(t,W,H,k):
-    img,m,V,i=base('D',t,W,H); sun(img,t,.26); lower(img,.55); cap(img,k,t,[('It began with her.',ITAL,80)],1420,7.95,11.5); return img
+    img,m,V,i=base('D',t,W,H); sun(img,t,.26); lower(img,.55); cap(img,k,t,[('It began with her.',ITAL,92)],1540,7.95,11.5); return img
 def sc_E(t,W,H,k):
-    img,m,V,i=base('E',t,W,H); sun(img,t,.26); lower(img,.62); cap(img,k,t,[('Every time her skin felt dry,',),('I would moisturise it.',)],1400,12.3,15.35); return img
+    img,m,V,i=base('E',t,W,H); sun(img,t,.26); lower(img,.62); cap(img,k,t,[('Every time her skin felt dry,',),('I would moisturise it.',)],1498,12.3,15.35); return img
 def sc_F(t,W,H,k):
-    img,m,V,i=base('F',t,W,H); sun(img,t,.20); lower(img,.62); cap(img,k,t,[('But a few hours later,',),('the dryness would return.',)],1400,15.8,17.75); a=np.zeros((H,W),np.float32)
-    hand(a,k,'A mother wanted',500,1385,150,t,18.0,20.3,1.0); hand(a,k,'something different.',580,1500,150,t,18.75,20.3,1.15); ink(img,a,shadow=.55,k=k); return img
+    img,m,V,i=base('F',t,W,H); sun(img,t,.20); lower(img,.62); cap(img,k,t,[('But a few hours later,',),('the dryness would return.',)],1498,15.8,17.75); a=np.zeros((H,W),np.float32)
+    hand(a,k,'A mother wanted',490,1462,164,t,18.0,20.3,1.0); hand(a,k,'something different.',580,1580,164,t,18.75,20.3,1.15); ink(img,a,shadow=.55,k=k); return img
 def sc_G(t,W,H,k):
-    img,m,V,i=base('G',t,W,H); sun(img,t,.30,ox=.9); lower(img,.60); cap(img,k,t,[('So, in my own little kitchen,',),('I started creating.',ITAL,70)],1400,20.3,22.5); return img
+    img,m,V,i=base('G',t,W,H); sun(img,t,.30,ox=.9); lower(img,.60); cap(img,k,t,[('So, in my own little kitchen,',),('I started creating.',ITAL,78)],1498,20.3,22.5); return img
 def zero_geom(k):
     px=int(round(900*k)); g,pad,bs=glyph(LIGHT,px,'0'); return g,pad,bs,px
 @lru_cache(None)
@@ -180,30 +180,40 @@ def sc_K(t,W,H,k):
     img,m,V,i=base('K',t,W,H); d=m[...,0]; jar=m[...,1]; 
     top=1-ss(.22,.52,np.arange(H,dtype=np.float32)/H); g=gobo(W,H,t,k); bgk=1-ss(.30,.55,d)
     img*=(1-(.50*top[:,None]*(.35+.65*bgk))[...,None]); img*=1-(g*.20*(1-.6*jar))[...,None]; sun(img,t,.34,ox=1.15,oy=-.15)
-    T=tT('K',i,V); fr=np.clip(ss(.40,.52,d)+jar,0,1)                # foreground blades + jar occlude the name
-    a=np.zeros((H,W),np.float32); text(a,k,'Introducing',540,352,66,ITAL,t,32.55,99,tr=(.0,.05),T=None); ink(img,a,shadow=.4,k=k)
+    T=tT('K',i,V); fr=np.clip(ss(.35,.41,d)+jar,0,1)                # foreground blades + jar occlude the name
+    a=np.zeros((H,W),np.float32); text(a,k,'Introducing',540,388,72,ITAL,t,32.55,34.35,tr=(.0,.05)); text(a,k,'Waterless Whipped Body Lotion',540,335,70,SERIF,t,34.75,99,tr=(-.01,.010),stag=.018); text(a,k,'FOR DRY SKIN',540,396,31,SANS,t,35.3,99,tr=(.12,.34),trd=1.6); ink(img,a,shadow=.4,k=k)
     w=eio((t-32.95)/1.5); a=np.zeros((H,W),np.float32)
-    if w>0: logo_stamp(a,k,'word',540,400+14*(1-w),985,1,w); ink(img,a*(1-fr*.96),shadow=.55,k=k)
-    sheen(img,jar,(t-33.5)/1.7,k,.42); sheen(img,a*(1-fr),(t-34.3)/1.5,k,.5)
-    lower(img,.72*ss(33.9,34.8,t),.70); a=np.zeros((H,W),np.float32); text(a,k,'Waterless Whipped Body Lotion',540,1478,66,SERIF,t,34.25,99,tr=(-.01,.012),stag=.02); text(a,k,'FOR DRY SKIN',540,1545,30,SANS,t,34.95,99,tr=(.12,.34),trd=1.8); ink(img,a,shadow=.5,k=k); return img
+    if w>0: logo_stamp(a,k,'word',540,452+14*(1-w),960,1,w); ink(img,a*(1-fr*.96),shadow=.55,k=k)
+    img*=1+(.05*jar*ss(32.3,33.6,t))[...,None]; sheen(img,jar,(t-33.5)/1.7,k,.24); sheen(img,a*(1-fr),(t-34.3)/1.5,k,.5)
+    return img
 def sc_L(t,W,H,k):
-    img,m,V,i=base('L',t,W,H); sun(img,t,.36); lower(img,.62); cap(img,k,t,[('“How does it feel?”',ITAL,66)],1400,37.25,38.55,stag=.02); cap(img,k,t,[('“Soft.”',ITAL,96)],1410,38.78,99,stag=.03); return img
+    img,m,V,i=base('L',t,W,H); sun(img,t,.36); lower(img,.62); cap(img,k,t,[('“How does it feel?”',ITAL,80)],1498,37.25,38.55,stag=.02); cap(img,k,t,[('“Soft.”',ITAL,118)],1540,38.78,99,stag=.03); return img
+_jb=None
+def jarbox():
+    """smoothed jar+lid bounding box over the shot (plate-normalised): centre-x, bottom-y"""
+    global _jb
+    if _jb is None:
+        S=shot('M'); P=[]
+        for i in S.keys: m=np.uint8(S._m(i)[...,1]>.5); n,lb,st,_=cv2.connectedComponentsWithStats(m); b=st[1+np.argmax(st[1:,4])]; P.append(((b[0]+b[2]/2)/720,(b[1]+b[3])/1280))
+        P=np.array(P); _jb=[np.polyfit(S.keys,P[:,j],3) for j in (0,1)]
+    return _jb
 def sc_M(t,W,H,k):
-    d=SHOTS['M']; i=int(round((t-d['a'])*FPS)); x,m=shot('M').plate(i,W,0); u=(t-d['a'])/5.05; z=lerp(1.30,1.36,eo(u)); h,w=x.shape[:2]
-    def V(a,f): h,w=a.shape[:2]; s=z*W/w; return cv2.warpAffine(a,np.array([[s,0,W*.50-.585*w*s],[0,s,H*.645-.725*h*s]]),(W,H),flags=f,borderMode=cv2.BORDER_REPLICATE)
-    img=V(x,cv2.INTER_CUBIC).clip(0,None); M_=V(m,cv2.INTER_LINEAR); jar=np.clip(M_[...,1]*1.12-.06,0,1); p=eio((t-39.75)/1.5)
+    d=SHOTS['M']; i=int(round((t-d['a'])*FPS)); x,m=shot('M').plate(i,W,0); u=(t-d['a'])/5.05; z=lerp(1.24,1.31,eo(u)); jx,jy=[float(np.polyval(c,min(i,shot('M').n-1))) for c in jarbox()]; h,w=x.shape[:2]
+    def V(a,f): h,w=a.shape[:2]; s=z*W/w; return cv2.warpAffine(a,np.array([[s,0,W*.50-jx*w*s],[0,s,H*.772-jy*h*s]]),(W,H),flags=f,borderMode=cv2.BORDER_REFLECT_101)
+    img=V(x,cv2.INTER_CUBIC).clip(0,None); M_=V(m,cv2.INTER_LINEAR); jar=np.clip(M_[...,1]*1.12-.06,0,1)*(np.arange(H)/H<.80)[:,None].astype(np.float32); img*=(1-.75*ss(.80,.97,np.arange(H,dtype=np.float32)/H))[:,None,None]; p=eio((t-39.75)/1.5)
     L=(img@LW)[...,None]; yy=(np.arange(H,dtype=np.float32)/H)[:,None]; xx=(np.arange(W,dtype=np.float32)/W)[None]; glow=np.exp(-(((xx-.5)/.42)**2+((yy-.60)/.20)**2))
-    topk=1-ss(.38,.60,yy); tgt=OLIVE*(1+ .95*glow)[...,None]+ (L-.35)*OLIVE*(.95*(1-.85*topk))[...,None]; botk=ss(.78,.90,yy); tgt*=(1-.35*botk)[...,None]
+    topk=1-ss(.38,.60,yy); tgt=OLIVE*(1+ .95*glow)[...,None]+ (L-.35)*OLIVE*(.95*(1-.85*topk))[...,None]; stone=ss(.60,.68,yy)*(1-ss(.84,1.0,yy)); tgt=tgt*(1-.75*stone[...,None])+img*np.array([.46,.50,.36],np.float32)*.75*stone[...,None]   # keep the real granite, shadow and reflection under the jar
+    tgt*=(1-.45*ss(.80,1.0,yy))[...,None]; tgt=tgt+(tgt.mean(2,keepdims=True)*np.array([1.03,1.10,.80],np.float32)-tgt)*.35
     sunny=img.copy(); sun(sunny,t,.30,ox=1.1); jl=img*(1-.0*p); sheenm=jar; out_=sunny*(1-p)+tgt*p; out_=out_*(1-jar[...,None])+(sunny*(1-.55*p)+jl*.55*p)*jar[...,None]; img=out_.astype(np.float32)
-    g=gobo(W,H,t,k); img*=1-(g*.22*(1-.55*jar))[...,None]; sheen(img,jar,(t-41.2)/1.8,k,.38)
+    g=gobo(W,H,t,k); img*=1-(g*.22*(1-.55*jar))[...,None]; sheen(img,jar,(t-41.2)/1.8,k,.22)
     a=np.zeros((H,W),np.float32); q=eo((t-40.15)/1.0); w_=eio((t-40.3)/1.25)
     if q>0: logo_stamp(a,k,'leaf',540,268+10*(1-q),760,float(q))
     if w_>0: logo_stamp(a,k,'word',540,268+163*760/680,760,1,w_)
     r=eio((t-41.0)/1.1)
     if r>0: logo_stamp(a,k,'tag',540,268+255*760/680,760,.92,r)
-    text(a,k,'Waterless Whipped Body Lotion',540,672,58,SERIF,t,41.35,99,tr=(0,.014),stag=.018); text(a,k,'Made with love. Nothing More.',540,752,58,ITAL,t,41.85,99,tr=(0,.014),stag=.018); text(a,k,'NOW LIVE',540,1560,40,SANS,t,42.45,99,tr=(.18,.42),trd=1.5); ink(img,a,shadow=.15,k=k)
+    text(a,k,'Waterless Whipped Body Lotion',540,672,58,SERIF,t,41.35,99,tr=(0,.014),stag=.018); text(a,k,'Made with love. Nothing More.',540,752,58,ITAL,t,41.85,99,tr=(0,.014),stag=.018); text(a,k,'NOW LIVE',540,1586,42,SANS,t,42.45,99,tr=(.18,.42),trd=1.5); ink(img,a,shadow=.15,k=k)
     ln=eo((t-42.4)/1.0); 
-    if ln>0: y=int(1492*k); x0,x1=int((540-60*ln)*k),int((540+60*ln)*k); img[y:y+max(1,int(1.6*k)),x0:x1]=TERRA
+    if ln>0: y=int(1522*k); x0,x1=int((540-60*ln)*k),int((540+60*ln)*k); img[y:y+max(1,int(1.6*k)),x0:x1]=TERRA
     return img
 ORD=[('A',sc_A,0),('B',sc_B,.30),('C',sc_C,.20),('D',sc_D,.30),('E',sc_E,.33),('F',sc_F,.33),('G',sc_G,.33),('P',sc_P,0),('Q',sc_Q,.16),('R',sc_R,.16),('H',sc_H,.30),('J',sc_J,0),('K',sc_K,.33),('L',sc_L,.33),('M',sc_M,.30)]
 ST={s:SHOTS[s]['a'] for s in SHOTS}; ST['H']=26.565; ST['J']=29.97

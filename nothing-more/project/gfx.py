@@ -79,8 +79,8 @@ def leafwall(n=1500):
     im=cv2.imread(ROOT+'/cache/K/0000.jpg')[3190:3830,:,::-1]; w=int(n*1.5); im=cv2.resize(im[:,:960],(w,n),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255; L=im.mean(2,keepdims=True); im=im+(L*np.array([1.03,1.035,.72],np.float32)-im)*.55; im*=.72
     r=np.random.default_rng(4); X,Y=np.meshgrid(np.arange(w,dtype=np.float32)/w,np.arange(n,dtype=np.float32)/n); al=np.zeros((n,w),np.float32)
     for j in range(15):
-        yc=(j+.5)/15+r.uniform(-.02,.02); a,b=r.uniform(0,.18),1-r.uniform(0,.18); hw=.066*r.uniform(1,1.3); be=r.uniform(-.06,.06); u=np.clip((X-a)/(b-a),0,1); pr=hw*np.maximum(np.sin(np.pi*u),0)**.55*((X>a)&(X<b)); al=np.maximum(al,np.clip((pr-np.abs(Y-yc-be*(u-.5)**2*2))*n/2.5,0,1))
-    return np.dstack([im,al]).astype(np.float32)
+        yc=(j+.5)/15+r.uniform(-.02,.02); a,b=r.uniform(0,.18),1-r.uniform(0,.18); hw=.078*r.uniform(1,1.35); be=r.uniform(-.06,.06); u=np.clip((X-a)/(b-a),0,1); pr=hw*np.maximum(np.sin(np.pi*u),0)**.95*((X>a)&(X<b)); al=np.maximum(al,np.clip((pr-np.abs(Y-yc-be*(u-.5)**2*2))*n/2.5,0,1))
+    return cv2.GaussianBlur(np.dstack([im*al[...,None],al]).astype(np.float32),(0,0),7)     # premultiplied, thrown out of focus
 def place(rgba,W,H,cx,cy,ang,sc,k,org=(.02,.5)):
     h,w=rgba.shape[:2]; a=np.radians(ang); c,s=np.cos(a)*sc*k,np.sin(a)*sc*k; ox,oy=org[0]*w,org[1]*h
     return cv2.warpAffine(rgba,np.array([[c,-s,cx*k-c*ox+s*oy],[s,c,cy*k-s*ox-c*oy]]),(W,H),flags=cv2.INTER_LINEAR)
