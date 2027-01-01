@@ -132,11 +132,12 @@ def make(kind, s, K, cards):
         for i in range(5):
             for k in range(4): box((i - 2) * Wd - .05, (i - 2) * Wd + .05, -.78 + k * .17, 0, T - .22 - k * .07, T - .155 - k * .06, 'BG', M['fine'], .01)
         # outer bays and crown
+        hc = curtain(M['ivory']); hc.hide_render = True
         for sx in (-1, 1):
             box(min(sx * 2., sx * 3.6), max(sx * 2., sx * 3.6), -.0, .3, 0, 9, 'BG', M['wall'], 0)
             for z in (0, T): column(sx * 2.28, -.30, 'BG', z, (1.15, 1.15, 2.6 / 2.86))
             box(min(sx * 2.05, sx * 3.6), max(sx * 2.05, sx * 3.6), -.55, .02, T - .16, T, 'BG', M['plain'], .012)
-            show(curtain(M['ivory']), 'BG', (sx * 2.98, -.5, 0), scale=(-sx * 1.0, 1, 1.9))
+            show(hc, 'BG', (sx * 2.98, -.5, 0), scale=(-sx * 1.0, 1, 1.9))
             lamp(sx * 2.18, -1.25)
         Z = 2 * T - .14
         box(-2.5, 2.5, -.5, .1, Z, Z + .10, 'BG', M['plain'], .014); box(-2.45, 2.45, -.42, .1, Z + .10, Z + .30, 'BG', M['band']); box(-2.55, 2.55, -.56, .1, Z + .30, Z + .38, 'BG', M['plain'], .014)
@@ -164,7 +165,7 @@ def jharokha(cx, M, K, show, kal, arch, wall, shape, box, lathe, sp, surround):
     for k in range(5):   # stepped lotus corbel
         q = .55 + .11 * k; box(cx - w * q, cx + w * q, -d * (.35 + .165 * k), 0, z0 - .40 + k * .08, z0 - .315 + k * .08, 'BG', M['plain' if k % 2 else 'fine'], .012)
     box(cx - w - .05, cx + w + .05, -d - .05, 0, z0, z0 + .06, 'BG', M['plain'], .01)
-    box(cx - w, cx + w, -d, -d + .05, z0 + .06, z1, 'BG', M['carved'], .004)
+    box(cx - w - .03, cx + w + .03, -d - .006, -d + .05, z0 + .06, z1, 'BG', M['carved'], .004)
     for sx in (-1, 1): box(cx + sx * w - .025, cx + sx * w + .025, -d, 0, z0 + .06, z1, 'BG', M['carved'], .004)
     box(cx - w - .03, cx + w + .03, -d - .03, 0, z1, z1 + .05, 'BG', M['plain'], .01)
     col = lathe('jcol', sp([(.05, 0), (.052, .03), (.034, .06), (.045, .10), (.03, .15), (.028, .70), (.036, .74), (.03, .77), (.052, .84), (.055, .88)], 7), 'BG', M['pill'], 40, lambda z: (8, .1) if .16 < z < .69 else (0, 0)); col.hide_render = True
@@ -172,7 +173,7 @@ def jharokha(cx, M, K, show, kal, arch, wall, shape, box, lathe, sp, surround):
         for y in (-d + .04, -.04): show(col, 'BG', (cx + sx * (w - .03), y, z1 + .05))
     shape([wall(cx - w, cx + w, z1 + .05, zt, [(a, b + z1 + .05) for a, b in arch(cx, .80, .66, .34, 9, .03)])], -d, .06, 'BG', M['fine'], .005)
     for sx in (-1, 1):
-        o = shape([wall(-d, 0, z1 + .05, zt, [(a, b + z1 + .05) for a, b in arch(-d / 2, .30, .74, .22, 5, .02)])], -.03, .05, 'BG', M['fine'], .004); o.rotation_euler = (0, 0, pi / 2); o.location = (cx + sx * (w - .01), 0, 0)
+        o = shape([wall(-d, 0, z1 + .05, zt, [(a, b + z1 + .05) for a, b in arch(-d / 2, .30, .74, .22, 5, .02)])], -.03, .05, 'BG', M['fine'], .004); o.rotation_euler = (0, 0, pi / 2); o.location = (cx + sx * (w - .012), .008, 0)
     holes = []
     for a in range(-6, 7):
         for b in range(0, 17):

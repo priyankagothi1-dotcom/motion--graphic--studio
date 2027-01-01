@@ -64,18 +64,16 @@ class Shot:
         out=sum(s.bg(t+e) for e in sub(nb))/nb; out=grade(out)
         out=cv2.resize(out,(W,H),interpolation=cv2.INTER_CUBIC) if W!=BW else out
         amb=cv2.GaussianBlur(cv2.resize(out,(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),3)
-        n=1+min(8,int(px*U/2.5))
         for c in s.cards:
             gg=geom(c,q)
             if gg is None: continue
             X0,Y0,sc,D=gg; A=q['lens']/1000; coc=A/q['fstop']*abs(D-q['focus'])/D*A/(q['focus']-A)/.036*H; sg=coc/2.6 if coc>1.2*U else 0
             m=int(px*U+3*sg+30*sc+4); roi=(max(0,int(X0-290*sc)-m),max(0,int(Y0-1400*sc)-m),min(W,int(X0+290*sc)+m),min(H,int(Y0+14*sc)+m))
             if roi[2]-roi[0]<4 or roi[3]-roi[1]<4: continue
-            L=None
-            for e in sub(n):
-                p=place(c,S.state(t+e),roi)
-                if p is not None: L=p/n if L is None else L+p/n
+            L=place(c,q,roi)
             if L is None: continue
+            g0,g1=geom(c,S.state(t-.21/FPS)),geom(c,S.state(t+.21/FPS))
+            if g0 and g1: L=streak(L,g1[0]-g0[0],g1[1]-g0[1])
             if sg: L=blur(L,sg)
             x0,y0,x1,y1=roi; o=out[y0:y1,x0:x1]; al=L[...,3:].clip(0,1)
             z=al[...,0].copy(); z[:max(0,int(Y0-26*sc)-y0)]=0; sh=0          # contact shadow on the marble
@@ -89,6 +87,15 @@ class Shot:
             if f>S.FG_SOFT: fg=blur(fg,BH/1920*5 if S.__name__ in('corridor','court') else BH/1920*(1.5+3.5*min(1,max(0,f/50))))
             fg=cv2.resize(fg,(W,H),interpolation=cv2.INTER_CUBIC).clip(0,1) if W!=BW else fg; out=out*(1-fg[...,3:])+grade(fg[...,:3])
         return out
+def streak(a,dx,dy):
+    """continuous shutter blur along the card's screen motion (no discrete ghosts)"""
+    l=np.hypot(dx,dy)
+    if l<.6: return a
+    r=int(l/2)+2; k=np.zeros((2*r+1,2*r+1),'f4'); n=int(l*4)+2
+    for j in range(n):
+        u=(j+.5)/n-.5; x,y=r+dx*u,r+dy*u; i,m=int(x),int(y); fx,fy=x-i,y-m
+        k[m,i]+=(1-fx)*(1-fy); k[m,i+1]+=fx*(1-fy); k[m+1,i]+=(1-fx)*fy; k[m+1,i+1]+=fx*fy
+    return cv2.filter2D(a,-1,k/k.sum(),borderType=cv2.BORDER_REPLICATE)
 def blur(a,s):
     """gaussian, done on a reduced copy when wide"""
     if s<8: return cv2.GaussianBlur(a,(0,0),s)
