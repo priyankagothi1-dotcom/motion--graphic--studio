@@ -129,7 +129,9 @@ def find():
     global PILLAR
     best=1e9
     for f in range(225,275):
-        a=cv2.imread(f'{WD}/hq/FG_{f:04d}.png',-1)[...,3]/65535; xs=np.flatnonzero(a.mean(0)>.5)
+        a=cv2.imread(f'{WD}/hq/FG_{f:04d}.png',-1)
+        if a is None: continue
+        a=a[...,3]/65535; xs=np.flatnonzero(a.mean(0)>.5)
         if len(xs) and abs(xs.mean()/a.shape[1]-.5)<best: best=abs(xs.mean()/a.shape[1]-.5); PILLAR=f
 def base(g):
     for a,b,A,Bn in WIPES:
