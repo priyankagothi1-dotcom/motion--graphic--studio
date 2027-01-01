@@ -256,4 +256,4 @@ if __name__=='__main__':
     f0,f1=int(round(A.t0*FPS)),int(round(A.t1*FPS)); sd=A.segdir or C+f'seg_{A.w}'; os.makedirs(sd,exist_ok=True); n=30; J=[(i,min(i+n,f1),A.w,f'{sd}/{i:05d}.mkv',A.hq) for i in range(f0,f1,n)]; t=time.time()
     with Pool(A.j) as p:
         for q,_ in enumerate(p.imap(seg,J)): print(q+1,'/',len(J),round(time.time()-t),flush=True)
-    open(sd+'/list.txt','w').write(''.join(f"file '{j[3]}'\n" for j in J))
+    open(sd+'/list.txt','w').write(''.join(f"file '{os.path.abspath(j[3])}'\n" for j in J))
