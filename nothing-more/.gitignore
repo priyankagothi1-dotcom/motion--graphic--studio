@@ -1,0 +1,9 @@
+# PRIVATE: this repository is public. Family footage, voices, the unreleased film and brand files never go in git.
+raw/
+cache/
+proxies/
+previews/
+render/
+audio/
+assets/logo_original.png
+__pycache__/
