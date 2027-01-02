@@ -112,7 +112,7 @@ const NOTES = ['pehli koshish', 'phir se', 'ek aur baar', 'bas thoda aur', 'paan
 const Counter = ({clean}: {clean: boolean}) => {
   const f = useCurrentFrame(); if (f < s(22) || f >= s(26)) return null;
   const i = Math.min(4, Math.floor((f - s(22)) / 15)); const t0 = 22 + i * 0.5; const last = i === 4;
-  const p = ramp(f, t0, t0 + 0.3); const up = last && !clean ? ramp(f, 24.15, 24.75, inOut) : 0;
+  const p = ramp(f, t0, t0 + 0.3); const up = last && !clean ? ramp(f, 24.0, 24.45, inOut) : 0;
   const w = interpolate(f, [s(t0) + 2, s(t0) + 11], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill>
@@ -126,8 +126,8 @@ const Counter = ({clean}: {clean: boolean}) => {
       </div>
       {last && !clean ? (
         <div style={{position: 'absolute', top: 1010, width: '100%', textAlign: 'center', fontFamily: 'Cormorant', color: C.ivory, textShadow: '0 2px 24px rgba(30,24,14,.5)'}}>
-          <Line a={24.2} style={{fontSize: 84, fontWeight: 600, letterSpacing: '0.015em', lineHeight: 1.1, fontFeatureSettings: '"lnum"'}}>5 REFORMULATIONS.</Line>
-          <Line a={24.5} style={{fontSize: 62, fontStyle: 'italic', fontWeight: 500, color: C.cream, lineHeight: 1.25}}>Good enough wasn’t enough.</Line>
+          <Line a={24.35} style={{fontSize: 84, fontWeight: 600, letterSpacing: '0.015em', lineHeight: 1.1, fontFeatureSettings: '"lnum"'}}>5 REFORMULATIONS.</Line>
+          <Line a={24.6} style={{fontSize: 62, fontStyle: 'italic', fontWeight: 500, color: C.cream, lineHeight: 1.25}}>Good enough wasn’t enough.</Line>
         </div>) : null}
     </AbsoluteFill>
   );
@@ -136,7 +136,7 @@ const Counter = ({clean}: {clean: boolean}) => {
 const Card = ({a, x, y, r, w = 700, q, img, h = 130, size = 104, depth}: {a: number; x: number; y: number; r: number; w?: number; q: string; img: string; h?: number; size?: number; depth: number}) => {
   const f = useCurrentFrame(); const p = ramp(f, a, a + 0.85); const drift = Math.sin(f / 40 + depth) * 4;
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, opacity: ramp(f, a, a + 0.35), transform: `translate3d(0,${(1 - p) * 120 + drift}px,${depth * 60 - (1 - p) * 260}px) rotateX(${(1 - p) * 16}deg) rotateZ(${r}deg)`, borderRadius: 22, background: 'linear-gradient(150deg, rgba(255,253,248,.86), rgba(250,244,232,.66))', backdropFilter: 'blur(14px)', border: '1.5px solid rgba(255,255,255,.85)', boxShadow: '0 46px 70px -28px rgba(84,58,34,.42), 0 10px 24px -8px rgba(84,58,34,.18)', padding: '30px 46px 38px'}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, opacity: ramp(f, a, a + 0.35), transform: `translate3d(0,${(1 - p) * 120 + drift}px,${depth * 60 - (1 - p) * 260}px) rotateX(${(1 - p) * 16}deg) rotateZ(${r}deg)`, borderRadius: 22, background: 'linear-gradient(150deg, rgba(255,253,248,.95), rgba(250,244,232,.88))', border: '1.5px solid rgba(255,255,255,.85)', boxShadow: '0 46px 70px -28px rgba(84,58,34,.42), 0 10px 24px -8px rgba(84,58,34,.18)', padding: '30px 46px 38px'}}>
       <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: size, lineHeight: 1.06, letterSpacing: '-0.02em', color: C.coffee, marginTop: 4, whiteSpace: 'nowrap'}}>{q}</div>
       <div style={{marginTop: 20, height: h, borderRadius: 12, overflow: 'hidden', background: '#fff', width: 'fit-content', boxShadow: '0 2px 10px rgba(84,58,34,.16)'}}><Img src={staticFile(img)} style={{height: '100%', display: 'block'}} /></div>
     </div>
