@@ -1,0 +1,9 @@
+node_modules/
+build/
+footage/
+public/shots/
+public/audio/
+public/fb_*.png
+audio/stems/
+deliverables/*.mp4
+__pycache__/

@@ -1,0 +1,25 @@
+// Burned-in caption phrases. *word* = emphasised. burn:false = carried by on-screen design, still in the .srt
+export type Cap = {a: number; b: number; t: string; burn?: false};
+export const CAPS: Cap[] = [
+  {a: 2.3, b: 4.5, t: '*Veda* ke liye ek product banana tha.'},
+  {a: 4.65, b: 6.35, t: 'Formula bhi soch liya tha,'},
+  {a: 6.45, b: 8.95, t: 'lekin koi usse banane ke liye ready nahi tha.'},
+  {a: 9.2, b: 10.9, t: 'Toh maine *khud* banana shuru kiya.'},
+  {a: 12.7, b: 15.25, t: 'Pehle samples bane, logon ne try kiya.'},
+  {a: 17.3, b: 18.25, t: 'Kisi ne kaha,', burn: false},
+  {a: 18.35, b: 19.9, t: '“It’s a little too oily.”', burn: false},
+  {a: 20.1, b: 21.45, t: 'Toh humne formula badla.'},
+  {a: 21.55, b: 22.0, t: 'Ek baar nahi…'},
+  {a: 24.0, b: 25.3, t: 'paanch baar.', burn: false},
+  {a: 25.7, b: 27.9, t: 'Aur phir, *feedback* bhi badalne lage.'},
+  {a: 28.1, b: 29.3, t: '“Loved it.”', burn: false},
+  {a: 29.5, b: 31.35, t: '“The cream is just awesome.”', burn: false},
+  {a: 31.8, b: 33.55, t: 'Tab laga, ab hum *ready* hain.'},
+  {a: 34.95, b: 36.65, t: 'Mere kitchen ki ek chhoti si koshish,'},
+  {a: 36.75, b: 38.4, t: 'aaj ek *brand* ban gayi hai.'},
+  {a: 38.52, b: 39.4, t: 'Introducing'},
+  {a: 39.5, b: 40.35, t: 'Nothing More.', burn: false},
+  {a: 40.45, b: 42.4, t: 'Our Waterless Whipped Body Lotion.', burn: false},
+  {a: 42.45, b: 43.7, t: 'Nothing unnecessary.', burn: false},
+  {a: 43.75, b: 44.7, t: 'Nothing More.', burn: false},
+];
