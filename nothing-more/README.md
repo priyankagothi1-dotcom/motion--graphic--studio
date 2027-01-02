@@ -31,4 +31,4 @@ node scripts/srt.mjs
 3. Run `scripts/audio.py`, then render. `audio/stems/music_sfx_no_vo.wav` is the mix without a voice.
 
 ## Current cut: Vibha's voice
-The edit, captions and `src/vo.json` are timed to her recording, `audio/src/vo_vibha.m4a` (not in git; keep the original). `scripts/voice.py` builds the voice-only soundtrack, `scripts/render.sh` the picture and `scripts/deliver.sh` the 4K and 1080p files. `scripts/silence.sh in.mp4 out.mp4` makes a silent copy of any export.
+The edit, captions and `src/vo.json` are timed to her recording, `audio/src/vo_vibha.m4a` (not in git; keep the original). `scripts/voice.py` builds the voice-only soundtrack (set `DEEP_FILTER` to the DeepFilterNet 0.5.6 release binary), `scripts/render.sh` the picture and `scripts/deliver.sh` the 4K and 1080p files. `scripts/silence.sh in.mp4 out.mp4` makes a silent copy of any export.
