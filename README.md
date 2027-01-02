@@ -33,3 +33,9 @@ Edit the words in the `word(...)` calls near the bottom of `reel/main.js`, the h
 `01-origin-particle-knot.mp4`, `02-velocity-neon-tunnel.mp4`, `03-waveform-block-grid.mp4`,
 `04-liquid-chrome-blob.mp4` (3 s each) and `05-identity-sp-logo.mp4` (6 s), plus `soundtrack-120bpm.wav`.
 Re-render them with `QUERY='?clean' node render.js <dir> 0 540`.
+
+---
+
+# THE RESET
+
+A reusable cinematic reel template (Remotion + three.js) lives in [`the-reset/`](the-reset/README.md).

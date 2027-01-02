@@ -1,0 +1,16 @@
+{
+  "_": "Edit decision list. keys = [output frame, source second]; time is eased between keys, so the gaps set the speed ramp. rotate: cw for the sideways phone clips. crop: face | fixed | full",
+  "fps": 30,
+  "plates": [
+    {"id":"s4a","src":"run_a.mp4","rotate":"cw","crop":"face","zoom":1.06,"faceX":0.50,"frames":50,"keys":[[0,0.50],[10,1.02],[34,1.62],[50,2.45]],"lut":"run"},
+    {"id":"s4b","src":"path.mp4","crop":"fixed","cx":0.53,"zoom":1.02,"frames":20,"keys":[[0,0.2],[10,3.2],[20,7.6]],"lut":"path"},
+    {"id":"s4c1","src":"run_a.mp4","rotate":"cw","crop":"full","frames":50,"keys":[[0,12.95],[50,14.1]],"lut":"run"},
+    {"id":"s4c2","src":"path.mp4","crop":"full","frames":50,"keys":[[0,8.0],[50,12.6]],"lut":"path"},
+    {"id":"s4c3","src":"run_b.mp4","rotate":"cw","crop":"full","frames":50,"keys":[[0,4.5],[50,5.9]],"lut":"run"},
+    {"id":"s4d","src":"run_b.mp4","rotate":"cw","crop":"face","zoom":1.06,"faceX":0.50,"frames":46,"keys":[[0,14.45],[8,14.80],[36,15.72],[45,16.02]],"lut":"run","matte":true},
+    {"id":"s4dz","src":"run_b.mp4","rotate":"cw","crop":"face","zoom":1.06,"faceX":0.50,"frames":1,"keys":[[0,16.0497],[1,16.0498]],"lut":"run","matte":true},
+    {"id":"s4e","src":"run_b.mp4","rotate":"cw","crop":"face","zoom":1.06,"faceX":0.50,"frames":26,"keys":[[0,21.45],[26,22.3]],"lut":"run"},
+    {"id":"s4f","src":"run_a.mp4","crop":"fixed","cx":0.5,"zoom":1.0,"frames":26,"keys":[[0,15.95],[26,16.42]],"lut":"run"},
+    {"id":"s6","src":"drink.mp4","crop":"fixed","cx":0.56,"zoom":1.0,"aspect":0.8,"frames":126,"keys":[[0,2.6],[126,4.9]],"lut":"drink"}
+  ]
+}

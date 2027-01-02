@@ -1,0 +1,32 @@
+{
+  "id": "chapter-01",
+  "series": ["THE", "RESET."],
+  "chapter": "CHAPTER 01",
+  "title": "THE BEGINNING.",
+  "date": "01.01.2027",
+  "copy": {
+    "opening": "A NEW CHAPTER.",
+    "elevator": ["NO BIG", "ANNOUNCEMENTS."],
+    "promiseSmall": "JUST A",
+    "promiseBig": "QUIET PROMISE.",
+    "split": "SHOWING UP.",
+    "masked": ["IN", "MOTION."],
+    "aftermathSmall": "THE LITTLE THINGS.",
+    "aftermathSerif": "The quiet promises.",
+    "ending": ["SOMETHING", "HAS BEGUN."],
+    "sign": "THE RESET.",
+    "continued": "TO BE CONTINUED."
+  },
+  "route": "route.json",
+  "stats": {
+    "distance": {"label": "DISTANCE", "value": 3.0, "decimals": 2, "unit": "KM"},
+    "pace": {"label": "AVERAGE PACE", "seconds": 529, "unit": "/KM"},
+    "duration": {"label": "DURATION", "seconds": 1589},
+    "secondary": [
+      {"label": "ELEVATION GAIN", "value": 0, "unit": "M"},
+      {"label": "MAX ELEVATION", "value": 9, "unit": "M"}
+    ]
+  },
+  "subtitles": "chapter-01.subtitles.json",
+  "voiceover": null
+}

@@ -1,0 +1,58 @@
+/** Scene 05: the traced route drawn into an orbital data space. */
+import * as THREE from 'three';
+import type {BuildWorld} from './Stage';
+import {C, clamp, draw, dust, ease, headline, lin, loadFont, metal, mix, panel, ring, studio, sweep, track, loadTex} from './kit';
+import type {Chapter} from '../chapter';
+
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+export const performanceWorld = (ch: Chapter, routePts: number[][]): BuildWorld => async (r, aspect) => {
+  const [font] = await Promise.all([loadFont(), document.fonts.load('500 40px "IBM Plex Mono"'), document.fonts.load('400 40px Anton')]); void loadTex;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0.0017, 0.0017, 0.0019); scene.environment = studio(r); const camera = new THREE.PerspectiveCamera(40, aspect, 0.05, 160);
+  // ---- route, flat on the ground plane. No elevation is invented.
+  const raw = routePts.map(([x, y]) => V((x - 540) / 90, 0.05, (y - 960) / 90)); const cu = new THREE.CatmullRomCurve3(raw, false, 'centripetal'); const P = cu.getSpacedPoints(1500); const up = V(0, 1, 0), or = new THREE.Color(C.orange);
+  const core = new THREE.Mesh(sweep(P, up, [[-0.034, 0], [-0.022, 0.026], [0.022, 0.026], [0.034, 0]]), new THREE.MeshBasicMaterial({color: or.clone().multiplyScalar(1.12)}));
+  const glow = (w: number, k: number, y: number) => { const m = new THREE.Mesh(sweep(P, up, [-1, -0.6, -0.3, 0, 0.3, 0.6, 1].map((a) => [a * w, y] as [number, number]), false, (_, v) => { const d = Math.abs(v * 2 - 1); const q = (1 - d) ** 2.4 * k; return [or.r * q, or.g * q, or.b * q]; }), new THREE.MeshBasicMaterial({vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide})); return m; };
+  const g1 = glow(0.42, 0.22, -0.045); scene.add(core, g1);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 18), new THREE.MeshBasicMaterial({color: or.clone().multiplyScalar(2.1)})); const hl = new THREE.PointLight(C.orange, 5, 4.5); head.add(hl); scene.add(head);
+  const pin = ring({r: 0.2, tube: 0.006, hair: 0.27}); pin.rotation.x = Math.PI / 2; scene.add(pin);
+  // ---- ground: hairline grid that dissolves into black
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {k: {value: 1}, c: {value: V(0, 0, 0)}}, vertexShader: 'varying vec2 p;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader: `uniform float k;uniform vec3 c;varying vec2 p;float l(vec2 q,float s,float w){vec2 g=abs(fract(q/s-.5)-.5)*s;vec2 f=fwidth(q);vec2 a=1.-smoothstep(vec2(w),vec2(w)+f*1.2,g);a*=clamp(w*2./max(f,vec2(1e-5))+.25,0.,1.);return max(a.x,a.y);}
+    void main(){float d=length(p);float a=l(p,.5,.0016)*.10+l(p,2.5,.004)*.26;float o=exp(-length(p-c.xz)*1.5)*1.6;vec3 col=mix(vec3(.62,.64,.68),vec3(.99,.18,.02),clamp(o*.8,0.,1.));gl_FragColor=vec4(col,(a*(1.+o*2.)*smoothstep(13.,2.5,d))*k);}`})); grid.rotation.x = -Math.PI / 2; grid.position.y = -0.01; scene.add(grid);
+  // ---- orbital structure around the route
+  const steel = metal({roughness: 0.32, brush: 0.8}); const R = [ring({r: 6.3, w: 0.05, d: 0.03, ticks: 240, hair: 6.5, mat: steel, track: true, dot: 0.06, trail: 0.5}), ring({r: 7.6, tube: 0.018, mat: steel, hair: 7.45, track: true, dot: 0.05, trail: 0.4}), ring({r: 8.8, w: 0.09, d: 0.02, mat: steel})]; R[0].rotation.x = Math.PI / 2; R.forEach((g) => scene.add(g));
+  const dd = dust(800, [16, 9, 18], 31, 0.026); dd.position.y = 3; scene.add(dd);
+  // ---- camera path [t, px,py,pz, lx,ly,lz, focus, aperture]
+  const A = V(raw[0].x, 0, raw[0].z), dir = V(raw[Math.floor(raw.length * 0.4)].x - A.x, 0, raw[Math.floor(raw.length * 0.4)].z - A.z).normalize(); const s0 = A.clone().addScaledVector(dir, -1.0), l0 = A.clone().addScaledVector(dir, 3.0);
+  const K1 = [5.4, 4.3, 9.4, -0.1, 1.6, 0], K2 = [-6.6, 5.0, 8.6, 0.0, 1.0, 0.4];
+  const keys: [number, ...number[]][] = [[0, s0.x, 0.85, s0.z, l0.x, 0, l0.z, 2.2, 0.012], [0.75, s0.x + dir.x * 1.6, 1.25, s0.z + dir.z * 1.6, l0.x + dir.x * 2, 0, l0.z + dir.z * 2, 2.6, 0.02], [2.15, K1[0] * 1.03, K1[1] * 1.02, K1[2] * 1.02, K1[3], K1[4], K1[5], 6.4, 0.03], [3.7, K1[0] * 0.955, K1[1] * 0.985, K1[2] * 0.985, K1[3], K1[4], K1[5], 6.1, 0.04], [4.85, K2[0] * 1.015, K2[1] * 1.01, K2[2] * 1.015, K2[3], K2[4], K2[5], 5.9, 0.025], [6.5, K2[0] * 0.965, K2[1] * 0.985, K2[2] * 0.985, K2[3], K2[4], K2[5], 5.6, 0.025], [7.05, K2[0] * 0.55, K2[1] * 0.9, K2[2] * 0.7, K2[3], K2[4], K2[5], 5, 0.05]]; const cam = track(keys);
+  const pose = (t: number) => { const k = cam(t); const c = new THREE.PerspectiveCamera(); c.position.set(k[0], k[1], k[2]); c.lookAt(k[3], k[4], k[5]); c.updateMatrixWorld(); return c; };
+  /** place an object where it composes perfectly for the camera at time t (x,y in view units at depth d) */
+  const compose = (o: THREE.Object3D, t: number, x: number, y: number, d: number, yaw = 0) => { const c = pose(t); o.position.copy(V(x, y, -d).applyMatrix4(c.matrixWorld)); o.quaternion.copy(c.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(up, yaw)); };
+  // ---- massive live distance counter in machined metal
+  const face = metal({color: '#dcdee1', roughness: 0.34}), side = metal({color: '#85878b', roughness: 0.26, brush: 0.3}); const S = 1.05; const dg: Record<string, THREE.Object3D & {w: number}> = {}; const num = new THREE.Group(); scene.add(num); const [ip, dp] = ch.stats.distance.value.toFixed(ch.stats.distance.decimals).split('.'); const slots = [...ip, '.', ...(dp ?? '')]; const DW = S * 0.535, PW = S * 0.27;
+  const cells = slots.map((c) => { const cell = new THREE.Group() as THREE.Group & {set: (c: string) => void}; const made: Record<string, THREE.Object3D> = {}; for (const q of c === '.' ? ['.'] : [...'0123456789']) { const h = headline(font, q, {size: S, mat: [face, side], depth: 0.24, bevel: 0.016}); h.position.x = ((c === '.' ? PW : DW) - h.w) / 2; h.visible = false; made[q] = h; cell.add(h); } cell.set = (q) => { for (const k in made) made[k].visible = k === q; }; num.add(cell); return cell; }); void dg;
+  let wx = 0; cells.forEach((c, i) => { c.position.x = wx; wx += slots[i] === '.' ? PW : DW; }); cells.forEach((c) => (c.position.x -= wx / 2)); const hero = new THREE.Group(); num.position.y = -0.52; hero.add(num); scene.add(hero); compose(hero, 2.95, 0, 0.55, 6.3);
+  const km = headline(font, ch.stats.distance.unit, {size: 0.3, mat: [face, side], depth: 0.24, bevel: 0.014, track: 0.04}); km.position.set(wx / 2 - km.w, -0.9, 0); hero.add(km);
+  const orbit = metal({roughness: 0.3, envMapIntensity: 0.65, brush: 0.7}); const hr = [ring({mat: orbit, r: 1.5, w: 0.012, d: 0.03, ticks: 160, track: true, dot: 0.045, trail: 1.3}), ring({mat: orbit, r: 1.85, tube: 0.008, hair: 1.8, track: true, dot: 0.03, trail: 0.9}), ring({mat: orbit, r: 1.2, w: 0.008, d: 0.024})]; const hrot = [[1.3, 0.2], [1.02, -0.5], [1.45, -0.25]]; hr.forEach((g, i) => { g.rotation.set(hrot[i][0], hrot[i][1], 0); g.position.y = -0.02; hero.add(g); });
+  // ---- smoked-glass panels
+  const label = (c: CanvasRenderingContext2D, s: string, x: number, y: number, px: number) => { c.font = `500 ${px}px "IBM Plex Mono"`; c.letterSpacing = `${px * 0.16}px`; c.fillStyle = '#C7C9CC'; c.fillText(s, x, y); c.letterSpacing = '0px'; };
+  const big = (c: CanvasRenderingContext2D, x: number, y: number, parts: [string, number, string][]) => { for (const [s, px, col] of parts) { c.font = `400 ${px}px Anton`; c.fillStyle = col; c.letterSpacing = `${px * 0.015}px`; c.fillText(s, x, y); x += c.measureText(s).width + px * 0.06; } c.letterSpacing = '0px'; };
+  const tick = (c: CanvasRenderingContext2D, W: number, H: number, k: number) => { c.fillStyle = C.orange; c.fillRect(W * 0.07, H * 0.16, 14, 14); c.fillStyle = 'rgba(199,201,204,.28)'; c.fillRect(W * 0.07, H * 0.87, W * 0.86, 2); c.fillStyle = C.orange; c.fillRect(W * 0.07, H * 0.87 - 1, W * 0.86 * k, 4); };
+  const mmss = (v: number) => { const s = Math.round(v); return [Math.floor(s / 60), String(s % 60).padStart(2, '0')] as const; };
+  const pace = panel(2.95, 1.42, (c, W, H, k) => { tick(c, W, H, k); label(c, ch.stats.pace.label, W * 0.07 + 30, H * 0.16 + 18, 54); const [m, s] = mmss(ch.stats.pace.seconds * k); big(c, W * 0.065, H * 0.76, [[`${m}:${s}`, 300, '#F5F5F5'], [ch.stats.pace.unit, 110, '#C7C9CC']]); });
+  const dur = panel(2.95, 1.42, (c, W, H, k) => { tick(c, W, H, k); label(c, ch.stats.duration.label, W * 0.07 + 30, H * 0.16 + 18, 54); const [m, s] = mmss(ch.stats.duration.seconds * k); big(c, W * 0.065, H * 0.76, [[String(m), 300, '#F5F5F5'], ['M ', 110, '#C7C9CC'], [s, 300, '#F5F5F5'], ['S', 110, '#C7C9CC']]); });
+  const small = (s: {label: string; value: number; unit: string}) => panel(1.52, 0.78, (c, W, H, k) => { label(c, s.label, W * 0.08, H * 0.27, 40); big(c, W * 0.075, H * 0.84, [[String(Math.round(s.value * k)), 170, '#F5F5F5'], [s.unit, 76, '#C7C9CC']]); });
+  const ex = ch.stats.secondary.map(small); const all = [pace, dur, ...ex]; all.forEach((g) => scene.add(g)); all.forEach((g, i) => g.scale.setScalar(i < 2 ? 0.665 : 0.625)); compose(pace, 5.6, -0.06, 1.2, 5.9, 0.2); compose(dur, 5.6, 0.05, 0.13, 5.5, -0.16); if (ex[0]) compose(ex[0], 5.6, -0.47, -0.7, 5.25, 0.14); if (ex[1]) compose(ex[1], 5.6, 0.52, -0.75, 5.45, -0.12);
+  const key = new THREE.DirectionalLight('#fff', 1.8); key.position.set(4, 8, 6); scene.add(key);
+  return {scene, camera, bloom: 0.72, vignette: 0.5, boost: (t) => ((t > 0.9 && t < 2) || (t > 3.7 && t < 4.7) || t > 6.5 ? 1.8 : 1), lens: (t) => { const k = cam(t); return {focus: k[6], aperture: k[7]}; }, fade: (t) => ease.sine(lin(t, -0.02, 0.1)) * (1 - ease.in(lin(t, 6.6, 7))),
+    update: (t) => {
+      const k = cam(t); camera.position.set(k[0], k[1], k[2]); camera.lookAt(k[3], k[4], k[5]);
+      const d = mix(ease.sine(lin(t, 0.05, 2.7)), ease.out3(lin(t, 0.05, 2.7)), 0.45); draw(core, d); draw(g1, d); const h = P[Math.min(P.length - 1, Math.floor(d * (P.length - 1)))]; head.position.copy(h); head.position.y = 0.09; (grid.material as THREE.ShaderMaterial).uniforms.c.value.copy(h); pin.position.copy(h); pin.scale.setScalar(1 + 0.25 * Math.sin(t * 5));
+      scene.environmentRotation.set(0, t * 0.42 - 0.6, 0); R[0].reveal(ease.io(lin(t, 0.2, 2.2))); R[1].reveal(ease.io(lin(t, 0.5, 2.6))); R[2].reveal(ease.io(lin(t, 0.9, 3))); R[0].spin(t * 0.7); R[1].spin(-t * 0.6 + 2); R[0].rotation.z = t * 0.05; R[1].rotation.set(1.5, 0.06, t * 0.08); R[2].rotation.set(1.42, -0.1, -t * 0.05); dd.material.uniforms.t.value = t;
+      // distance counts up with the line that earns it
+      const val = (ch.stats.distance.value * d).toFixed(ch.stats.distance.decimals).padStart(slots.length, '0'); const a = ease.out(lin(t, 1.15, 2.15)), b = ease.in(lin(t, 3.72, 4.3)); hero.visible = t > 1.15 && b < 1; cells.forEach((c, i) => { c.set(val[i]); const q = ease.out(lin(t, 1.15 + i * 0.07, 2.1 + i * 0.07)); c.position.z = (1 - q) * -5 + b * 5.2; c.rotation.y = (1 - q) * 0.9; c.visible = q > 0.01; }); km.position.z = b * 5.2; km.visible = t > 1.75; km.letters.forEach((m, i) => (m.position.z = (1 - ease.out(lin(t, 1.75 + i * 0.08, 2.5 + i * 0.08))) * -3));
+      void a; hr.forEach((g, i) => { g.reveal(ease.io(lin(t, 1.3 + i * 0.12, 2.5 + i * 0.12)) * (1 - ease.io(lin(t, 3.6, 4.2)))); g.spin(1 + i * 2 + t * (i % 2 ? -1.3 : 1.5)); g.rotation.z = t * [0.25, -0.3, 0.4][i]; });
+      all.forEach((g, i) => { const s = ease.io(lin(t, 4.0 + i * 0.16, 4.75 + i * 0.16)); g.set(ease.out3(lin(t, 4.25 + i * 0.16, 5.3 + i * 0.12)), s); });
+    }};
+};
