@@ -5,7 +5,7 @@ import {Grain} from './Launch';
 
 /** Countdown stories, 7 s each. Text sits at y=270..870, clear of Instagram's top and bottom bars. k enlarges from the top edge so the subject falls below the text. */
 type Cut = {id: string; at: number; to: number; k: number; trim?: number; ox?: number};
-type Story = {cuts: Cut[]; minutes?: number; lines: {t: string; a: number; b: number}[]; cta: ReactNode; ctaAt: number};
+type Story = {cuts: Cut[]; minutes?: number; head?: [string, string]; lines: {t: string; a: number; b: number}[]; cta: ReactNode; ctaAt: number};
 const Pure = <span style={{fontFamily: 'Cormorant', fontStyle: 'italic', fontWeight: 500, fontSize: 68, lineHeight: 0.8, marginRight: 10}}>“pure”</span>;
 
 export const STORIES: Record<string, Story> = {
@@ -22,6 +22,11 @@ export const STORIES: Record<string, Story> = {
     minutes: 15,
     cuts: [{id: 'K0', at: 0, to: 34, k: 1.35}, {id: 'R1', at: 34, to: 67, k: 1.13, ox: 42}, {id: 'R2', at: 67, to: 210, k: 1, trim: 85}],
     lines: [{t: 'Get your DMs ready.', a: 0.2, b: 2.2}], cta: <>DM {Pure} at 6 PM</>, ctaAt: 2.3,
+  },
+  Story4: {
+    head: ['We’re', 'live.'],
+    cuts: [{id: 'G3', at: 0, to: 42, k: 1.36, ox: 46}, {id: 'R1', at: 42, to: 75, k: 1.13, ox: 42}, {id: 'R2', at: 75, to: 210, k: 1, trim: 85}],
+    lines: [{t: 'Pre-orders are open.', a: 0.2, b: 2.4}], cta: <>DM {Pure} to pre-order</>, ctaAt: 2.5,
   },
 };
 
@@ -61,8 +66,8 @@ export const StoryFilm = ({id}: {id: string}) => {
       ) : (
         <>
           <Img src={staticFile('logo_word.png')} style={{position: 'absolute', top: 280, left: 375, width: 330}} />
-          <div style={{...center, top: 345, fontFamily: 'Cormorant', fontWeight: 500, fontSize: 128, lineHeight: 1, color: C.ivory}}>Today at</div>
-          <div style={{...center, top: 455, fontFamily: 'Cormorant', fontStyle: 'italic', fontWeight: 500, fontSize: 270, lineHeight: 1, letterSpacing: '-0.03em', color: C.cream, fontFeatureSettings: '"lnum"'}}>6 PM</div>
+          <div style={{...center, top: 345, fontFamily: 'Cormorant', fontWeight: 500, fontSize: 128, lineHeight: 1, color: C.ivory}}>{s.head?.[0] ?? 'Today at'}</div>
+          <div style={{...center, top: 455, fontFamily: 'Cormorant', fontStyle: 'italic', fontWeight: 500, fontSize: 270, lineHeight: 1, letterSpacing: '-0.03em', color: C.cream, fontFeatureSettings: '"lnum"'}}>{s.head?.[1] ?? '6 PM'}</div>
         </>
       )}
       {s.lines.map((l) => <div key={l.t} style={{...center, top: 796, fontFamily: 'Manrope', fontWeight: 500, fontSize: 46, color: C.ivory, opacity: ramp(f, l.a, l.a + 0.4) * (1 - ramp(f, l.b - 0.25, l.b, inOut))}}>{l.t}</div>)}
