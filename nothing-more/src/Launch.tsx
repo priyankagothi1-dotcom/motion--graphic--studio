@@ -94,7 +94,7 @@ const Captions = () => {
 
 const Oily = () => {
   const f = useCurrentFrame(); if (f < s(22.35) || f >= s(25)) return null;
-  const p = ramp(f, 22.4, 22.8); const q = ramp(f, 22.7, 23.1); const g = ramp(f, 23.3, 23.7);
+  const p = ramp(f, 22.52, 22.85); const q = ramp(f, 22.72, 23.1); const g = ramp(f, 23.3, 23.7);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: 'rgba(48,36,20,.46)', opacity: ramp(f, 22.3, 22.6)}} />
@@ -114,7 +114,7 @@ const Counter = ({clean}: {clean: boolean}) => {
   const p = ramp(f, t0, t0 + 0.3); const up = last && !clean ? ramp(f, 19.75, 20.2, inOut) : 0;
   const w = interpolate(f, [s(t0) + 2, s(t0) + 11], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{opacity: 1 - ramp(f, 22.22, 22.5, inOut)}}>
       <AbsoluteFill style={{background: last ? `rgba(44,38,22,${0.28 + 0.26 * up})` : 'rgba(44,38,22,.24)'}} />
       <div style={{position: 'absolute', left: 190, top: 560 - up * 190, width: 700, height: 640, scale: String(1 - up * 0.22), borderRadius: 14, overflow: 'hidden', background: 'rgba(250,246,239,.2)', backdropFilter: 'blur(22px)', border: '1.5px solid rgba(250,246,239,.45)', boxShadow: '0 40px 80px -24px rgba(26,18,6,.5)'}}>
         <div style={{position: 'absolute', top: 40, left: 46, fontFamily: 'Manrope', fontWeight: 600, fontSize: 28, color: C.ivory}}>Trial</div>
