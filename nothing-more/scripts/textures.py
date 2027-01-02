@@ -23,3 +23,6 @@ al=np.clip(((a-bg)@(fg-bg))/((fg-bg)@(fg-bg)),0,1); al=np.where(al<.06,0,al)
 for y0,y1,n in((815,1115,"leaf"),(1130,1310,"word")):
     q=al.copy(); q[:y0]=0; q[y1:]=0; q[:,:60]=0; q[:,-60:]=0; ys,xs=np.where(q>.3); c=q[ys.min()-4:ys.max()+5,xs.min()-4:xs.max()+5]
     o=np.zeros(c.shape+(4,),np.uint8); o[...,:3]=fg; o[...,3]=c*255; Image.fromarray(o).save(f"public/logo_{n}.png"); print(n,c.shape)
+
+# first line only of the fourth message: the rest describes a baby's skin condition, which the brief rules out
+c=Image.open(f"{U}/a7300893-image.jpg").crop((38,23,328,73)); c.resize((1160,200),Image.LANCZOS).save("public/fb_amazing.png")

@@ -13,11 +13,12 @@ const SHOTS: Shot[] = [ // cut to Vibha's recording
   {id: 'A3', at: 4.95, to: 6.4, z0: 1.1, z1: 1.05},
   {id: 'A6', at: 6.4, to: 7.5, z0: 1.12, z1: 1.07},
   {id: 'A4', at: 7.5, to: 9.05, z0: 1.02, z1: 1.07},
-  {id: 'A8', at: 9.05, to: 9.85, z0: 1.04, z1: 1.2},
-  {id: 'A9', at: 9.75, to: 10.3, z0: 1.14, z1: 1.07, fade: 0.1},
-  {id: 'B1', at: 10.3, to: 11.35, z0: 1.02, z1: 1.06},
-  {id: 'M1', at: 11.35, to: 13.05, z0: 1.04, z1: 1.09, whip: 1}, // "11 mothers"
-  {id: 'C2', at: 13.05, to: 15.15, z0: 1.02, z1: 1.07},
+  {id: 'A8', at: 9.05, to: 9.7, z0: 1.04, z1: 1.16},
+  {id: 'J1', at: 9.7, to: 11, z0: 1.03, z1: 1.1}, // the first batch of jars
+  {id: 'B1', at: 11, to: 11.7, z0: 1.02, z1: 1.05},
+  {id: 'M1', at: 11.7, to: 12.7, z0: 1.04, z1: 1.08, whip: 1}, // "11 mothers"
+  {id: 'N1', at: 12.7, to: 14.2, z0: 1.03, z1: 1.09, oy: 35}, // handing over the tin: "ko diye... unke feedback par"
+  {id: 'C2', at: 14.2, to: 15.15, z0: 1.02, z1: 1.07},
   {id: 'B2', at: 15.15, to: 16.7, z0: 1.03, z1: 1.08, oy: 35},
   {id: 'M2', at: 16.7, to: 18.1, z0: 1.05, z1: 1.09},
   {id: 'T1', at: 18.1, to: 18.45, z0: 1.12, z1: 1.07},
@@ -84,7 +85,7 @@ const Captions = () => {
   return (
     <AbsoluteFill>
       {dark ? null : <div style={{position: 'absolute', inset: 'auto 0 0 0', height: 900, opacity: o, background: 'linear-gradient(0deg, rgba(34,28,18,.62) 0%, rgba(34,28,18,.55) 48%, rgba(34,28,18,0) 100%)'}} />}
-      <div style={{position: 'absolute', top: dark ? 1545 : 1376, left: 120, right: 120, textAlign: 'center', textWrap: 'balance', opacity: o, translate: `0px ${(1 - p) * 14}px`, fontFamily: 'Manrope', fontWeight: 600, fontSize: 47, lineHeight: 1.34, letterSpacing: '-0.005em', color: dark ? C.coffee : C.ivory, textShadow: dark ? undefined : '0 1px 18px rgba(20,16,8,.55)'} as CSSProperties}>
+      <div style={{position: 'absolute', top: dark ? 1590 : 1376, left: 120, right: 120, textAlign: 'center', textWrap: 'balance', opacity: o, translate: `0px ${(1 - p) * 14}px`, fontFamily: 'Manrope', fontWeight: 600, fontSize: 47, lineHeight: 1.34, letterSpacing: '-0.005em', color: dark ? C.coffee : C.ivory, textShadow: dark ? undefined : '0 1px 18px rgba(20,16,8,.55)'} as CSSProperties}>
         {c.t.split('*').map((w, i) => i % 2 ? <span key={i} style={{fontFamily: 'Cormorant', fontStyle: 'italic', fontWeight: 600, fontSize: 68, lineHeight: 0.9, whiteSpace: 'nowrap', fontFeatureSettings: '"lnum"', color: dark ? C.olive : C.cream}}>{w}</span> : w)}
       </div>
     </AbsoluteFill>
@@ -134,9 +135,9 @@ const Counter = ({clean}: {clean: boolean}) => {
 const Card = ({a, x, y, r, w = 700, q, img, h = 130, size = 104, depth}: {a: number; x: number; y: number; r: number; w?: number; q: string; img: string; h?: number; size?: number; depth: number}) => {
   const f = useCurrentFrame(); const p = ramp(f, a, a + 0.85); const drift = Math.sin(f / 40 + depth) * 4;
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, opacity: ramp(f, a, a + 0.35), transform: `translate3d(0,${(1 - p) * 120 + drift}px,${depth * 60 - (1 - p) * 260}px) rotateX(${(1 - p) * 16}deg) rotateZ(${r}deg)`, borderRadius: 22, background: 'linear-gradient(150deg, rgba(255,253,248,.95), rgba(250,244,232,.88))', border: '1.5px solid rgba(255,255,255,.85)', boxShadow: '0 46px 70px -28px rgba(84,58,34,.42), 0 10px 24px -8px rgba(84,58,34,.18)', padding: '30px 46px 38px'}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, opacity: ramp(f, a, a + 0.35), transform: `translate3d(0,${(1 - p) * 120 + drift}px,${depth * 60 - (1 - p) * 260}px) rotateX(${(1 - p) * 16}deg) rotateZ(${r}deg)`, borderRadius: 22, background: 'linear-gradient(150deg, rgba(255,253,248,.95), rgba(250,244,232,.88))', border: '1.5px solid rgba(255,255,255,.85)', boxShadow: '0 46px 70px -28px rgba(84,58,34,.42), 0 10px 24px -8px rgba(84,58,34,.18)', padding: '20px 42px 28px'}}>
       <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: size, lineHeight: 1.06, letterSpacing: '-0.02em', color: C.coffee, marginTop: 4, whiteSpace: 'nowrap'}}>{q}</div>
-      <div style={{marginTop: 20, height: h, borderRadius: 12, overflow: 'hidden', background: '#fff', width: 'fit-content', boxShadow: '0 2px 10px rgba(84,58,34,.16)'}}><Img src={staticFile(img)} style={{height: '100%', display: 'block'}} /></div>
+      <div style={{marginTop: 14, height: h, borderRadius: 12, overflow: 'hidden', background: '#fff', width: 'fit-content', boxShadow: '0 2px 10px rgba(84,58,34,.16)'}}><Img src={staticFile(img)} style={{height: '100%', display: 'block'}} /></div>
     </div>
   );
 };
@@ -152,9 +153,10 @@ const Validation = ({clean}: {clean: boolean}) => {
         <Line a={24.4}>Their words.</Line><Line a={24.55} style={{fontStyle: 'italic', color: C.olive}}>Not ours.</Line></div>}
       <AbsoluteFill style={{perspective: 1700, perspectiveOrigin: '50% 50%'}}>
         <AbsoluteFill style={{transformStyle: 'preserve-3d', transform: `rotateY(${interpolate(cam, [0, 1], [-4.5, 3.5])}deg) rotateX(${interpolate(cam, [0, 1], [2.5, -1])}deg) translateY(${interpolate(cam, [0.4, 1], [0, -18], {extrapolateLeft: 'clamp'})}px)`}}>
-          <Card a={24.5} x={88} y={556} r={-1.4} depth={0} q="Loved it" img="fb_loved.png" />
-          <Card a={25.4} x={150} y={886} r={1.0} depth={0.4} w={820} q="The cream is just awesome…." img="fb_awesome.png" h={104} size={66} />
-          <Card a={26.5} x={110} y={1164} r={-0.7} depth={0.8} q="Definitely" img="fb_definitely.png" />
+          <Card a={24.5} x={80} y={530} r={-1.4} depth={0} w={600} size={88} q="Loved it" img="fb_loved.png" h={112} />
+          <Card a={25.3} x={170} y={806} r={0.9} depth={0.3} w={820} size={66} q="The cream is just awesome…." img="fb_awesome.png" h={88} />
+          <Card a={26.0} x={90} y={1042} r={-0.8} depth={0.5} w={760} size={76} q="It was really amazing." img="fb_amazing.png" h={88} />
+          <Card a={26.7} x={390} y={1282} r={1.1} depth={0.7} w={600} size={88} q="Definitely" img="fb_definitely.png" h={112} />
         </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>

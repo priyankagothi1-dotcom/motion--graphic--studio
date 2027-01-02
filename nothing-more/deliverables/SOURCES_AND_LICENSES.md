@@ -4,9 +4,9 @@
 
 | Element | Source | Rights |
 |---|---|---|
-| All picture (shots from 16 of the 19 clips) | Client uploads: IMG_5634, 5636, 5644, 5647, 6611, 6615, 6635, 6645, 7249, 7293, 7747, 7784, 7785, 7787, 7794, 7796 | Client-owned. Get written consent from every identifiable person, and from parents for children, before paid use |
+| All picture (shots from 18 of the 21 clips) | Client uploads: IMG_5634, 5636, 5644, 5647, 6611, 6615, 6621, 6635, 6643, 6645, 7249, 7293, 7747, 7784, 7785, 7787, 7794, 7796 | Client-owned. Get written consent from every identifiable person, and from parents for children, before paid use |
 | Stock B-roll | **None used** | n/a |
-| Feedback | Two client screenshots, cropped, wording unchanged | Client-owned |
+| Feedback | Three client screenshots, cropped, wording unchanged. Only the first line of the third is shown; its redness claim is left out | Client-owned |
 | Logo | Client upload, keyed from the supplied file | Client-owned |
 | Music | Original score written for this film in `scripts/audio.py`, played with the FluidR3 GM soundfont | Original; FluidR3 is MIT licensed |
 | Whisking, bowl, garden and fair sound | The client clips' own audio. Fair audio is reversed and layered so no speech is intelligible | Client-owned |
