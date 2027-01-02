@@ -1,10 +1,10 @@
 # Nothing More launch film: source and licence manifest
 
-**The delivered films are silent: no music, clip audio, effects or voice.** The music, sound and voiceover rows below describe the earlier soundtrack, which is kept only as project source.
+**The delivered films carry only Vibha's own voice recording: no music, clip audio or effects.** The music, sound and ElevenLabs rows below describe an earlier soundtrack that is not used.
 
 | Element | Source | Rights |
 |---|---|---|
-| All picture (28 shots from 14 of the 19 clips) | Client uploads: IMG_5634, 5636, 5644, 5647, 6611, 6615, 6635, 6645, 7249, 7293, 7747, 7785, 7787, 7796 | Client-owned. Get written consent from every identifiable person, and from parents for children, before paid use |
+| All picture (shots from 16 of the 19 clips) | Client uploads: IMG_5634, 5636, 5644, 5647, 6611, 6615, 6635, 6645, 7249, 7293, 7747, 7784, 7785, 7787, 7794, 7796 | Client-owned. Get written consent from every identifiable person, and from parents for children, before paid use |
 | Stock B-roll | **None used** | n/a |
 | Feedback | Two client screenshots, cropped, wording unchanged | Client-owned |
 | Logo | Client upload, keyed from the supplied file | Client-owned |

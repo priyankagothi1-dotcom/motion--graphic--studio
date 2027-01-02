@@ -30,5 +30,5 @@ node scripts/srt.mjs
 2. For each phrase set `in`/`out` (seconds in the recording). `at` is its place in the film.
 3. Run `scripts/audio.py`, then render. `audio/stems/music_sfx_no_vo.wav` is the mix without a voice.
 
-## Silent delivery
-The delivered films carry a silent audio track. `scripts/silence.sh in.mp4 out.mp4` swaps any export's sound for silence without touching the picture. The line-by-line recording script is `deliverables/Voiceover_Script.md`.
+## Current cut: Vibha's voice
+The edit, captions and `src/vo.json` are timed to her recording, `audio/src/vo_vibha.m4a` (not in git; keep the original). `scripts/voice.py` builds the voice-only soundtrack, `scripts/render.sh` the picture and `scripts/deliver.sh` the 4K and 1080p files. `scripts/silence.sh in.mp4 out.mp4` makes a silent copy of any export.

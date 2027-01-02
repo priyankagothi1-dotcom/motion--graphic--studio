@@ -1,83 +1,103 @@
 1
-00:00:02,300 --> 00:00:04,500
-Veda ke liye ek product banana tha.
+00:00:01,900 --> 00:00:03,100
+Meri daughter ke liye
 
 2
-00:00:04,650 --> 00:00:06,350
-Formula bhi soch liya tha,
+00:00:03,100 --> 00:00:04,900
+mujhe ek pure aur safe product chahiye tha.
 
 3
-00:00:06,450 --> 00:00:08,950
-lekin koi usse banane ke liye ready nahi tha.
+00:00:05,050 --> 00:00:05,850
+Formula ready tha,
 
 4
-00:00:09,200 --> 00:00:10,900
-Toh maine khud banana shuru kiya.
+00:00:05,850 --> 00:00:07,500
+par koi banane ko taiyaar nahi tha,
 
 5
-00:00:12,700 --> 00:00:15,250
-Pehle samples bane, logon ne try kiya.
+00:00:07,650 --> 00:00:09,050
+so I started doing it myself.
 
 6
-00:00:17,300 --> 00:00:18,250
-Kisi ne kaha,
+00:00:10,350 --> 00:00:11,400
+Pehle batch ke samples
 
 7
-00:00:18,350 --> 00:00:19,900
-“It’s a little too oily.”
+00:00:11,400 --> 00:00:12,950
+humne 11 mothers ko diye.
 
 8
-00:00:20,100 --> 00:00:21,450
-Toh humne formula badla.
+00:00:13,200 --> 00:00:15,250
+Unke feedback par composition change kiya,
 
 9
-00:00:21,550 --> 00:00:22,000
-Ek baar nahi…
+00:00:15,450 --> 00:00:16,500
+aur agli trial mein
 
 10
-00:00:24,000 --> 00:00:25,300
-paanch baar.
+00:00:16,500 --> 00:00:18,200
+aur mothers ko try karwaya.
 
 11
-00:00:25,700 --> 00:00:27,900
-Aur phir, feedback bhi badalne lage.
+00:00:18,400 --> 00:00:19,600
+Fifth trial tak aate aate,
 
 12
-00:00:28,100 --> 00:00:29,300
-“Loved it.”
+00:00:19,600 --> 00:00:22,250
+humne approximately 50 mothers ke saath test kiya.
 
 13
-00:00:29,500 --> 00:00:31,350
-“The cream is just awesome.”
+00:00:22,750 --> 00:00:24,450
+“Too oily” aur “greasy” se lekar
 
 14
-00:00:31,800 --> 00:00:33,550
-Tab laga, ab hum ready hain.
+00:00:24,550 --> 00:00:25,350
+“Loved it,”
 
 15
-00:00:34,950 --> 00:00:36,650
-Mere kitchen ki ek chhoti si koshish,
+00:00:25,500 --> 00:00:27,000
+“The cream is just awesome”
 
 16
-00:00:36,750 --> 00:00:38,400
-aaj ek brand ban gayi hai.
+00:00:27,300 --> 00:00:28,600
+tak ke safar ke baad,
 
 17
-00:00:38,520 --> 00:00:39,400
-Introducing
+00:00:28,750 --> 00:00:30,050
+we knew we were ready to launch
 
 18
-00:00:39,500 --> 00:00:40,350
-Nothing More.
+00:00:30,050 --> 00:00:31,750
+this amazing product for everyone.
 
 19
-00:00:40,450 --> 00:00:42,400
-Our Waterless Whipped Body Lotion.
+00:00:33,200 --> 00:00:34,350
+Meri curiosity aur
 
 20
-00:00:42,450 --> 00:00:43,700
-Nothing unnecessary.
+00:00:34,350 --> 00:00:35,200
+ek ziddi koshish ne
 
 21
-00:00:43,750 --> 00:00:44,700
+00:00:35,200 --> 00:00:36,450
+aaj ek brand banaya hai.
+
+22
+00:00:36,650 --> 00:00:37,200
+Introducing
+
+23
+00:00:37,200 --> 00:00:38,000
+Nothing More,
+
+24
+00:00:38,100 --> 00:00:40,000
+our Waterless Whipped Body Lotion.
+
+25
+00:00:40,350 --> 00:00:41,600
+Nothing unnecessary,
+
+26
+00:00:42,050 --> 00:00:43,200
 Nothing More.
