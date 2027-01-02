@@ -8,29 +8,29 @@ const s = (t: number) => Math.round(t * 30);
 /** One graded plate. Cuts sit on a 0.5s grid (the score's pulse). fade = dissolve-in length. */
 type Shot = {id: string; at: number; to: number; z0?: number; z1?: number; ox?: number; oy?: number; fade?: number; whip?: number};
 const SHOTS: Shot[] = [ // cut to Vibha's recording
-  {id: 'A1', at: 0, to: 2.1, z0: 1.14, z1: 1.03},
-  {id: 'D1', at: 2.1, to: 4.95, z0: 1.02, z1: 1.09, oy: 65}, // "meri daughter ke liye"
+  {id: 'A1', at: 0, to: 2.1, z0: 1.06, z1: 1},
+  {id: 'D1', at: 2.1, to: 4.95, z0: 1, z1: 1.05, oy: 65}, // "meri daughter ke liye"
   {id: 'A3', at: 4.95, to: 6.4, z0: 1.1, z1: 1.05},
   {id: 'A6', at: 6.4, to: 7.5, z0: 1.12, z1: 1.07},
-  {id: 'A4', at: 7.5, to: 9.05, z0: 1.02, z1: 1.07},
-  {id: 'A8', at: 9.05, to: 9.7, z0: 1.04, z1: 1.16},
+  {id: 'A4', at: 7.5, to: 9.05, z0: 1, z1: 1.04},
+  {id: 'A8', at: 9.05, to: 9.7, z0: 1.02, z1: 1.1},
   {id: 'J1', at: 9.7, to: 11, z0: 1.03, z1: 1.1}, // the first batch of jars
   {id: 'B1', at: 11, to: 11.7, z0: 1.02, z1: 1.05},
   {id: 'M1', at: 11.7, to: 12.7, z0: 1.04, z1: 1.08, whip: 1}, // "11 mothers"
   {id: 'N1', at: 12.7, to: 14.2, z0: 1.03, z1: 1.09, oy: 35}, // handing over the tin: "ko diye... unke feedback par"
-  {id: 'C2', at: 14.2, to: 15.15, z0: 1.02, z1: 1.07},
+  {id: 'C2', at: 14.2, to: 15.15, z0: 1, z1: 1.04},
   {id: 'B2', at: 15.15, to: 16.7, z0: 1.03, z1: 1.08, oy: 35},
   {id: 'M2', at: 16.7, to: 18.1, z0: 1.05, z1: 1.09},
-  {id: 'T1', at: 18.1, to: 18.45, z0: 1.12, z1: 1.07},
-  {id: 'T2', at: 18.45, to: 18.8, z0: 1.12, z1: 1.07},
-  {id: 'T3', at: 18.8, to: 19.15, z0: 1.12, z1: 1.07},
-  {id: 'T4', at: 19.15, to: 19.5, z0: 1.12, z1: 1.07},
-  {id: 'T5', at: 19.5, to: 22.6, z0: 1.12, z1: 1.02},
+  {id: 'T1', at: 18.1, to: 18.45, z0: 1.05, z1: 1.01},
+  {id: 'T2', at: 18.45, to: 18.8, z0: 1.05, z1: 1.01},
+  {id: 'T3', at: 18.8, to: 19.15, z0: 1.05, z1: 1.01},
+  {id: 'T4', at: 19.15, to: 19.5, z0: 1.05, z1: 1.01},
+  {id: 'T5', at: 19.5, to: 22.6, z0: 1.06, z1: 1},
   {id: 'C1', at: 22.3, to: 25, z0: 1.04, z1: 1.14, fade: 0.3},
-  {id: 'G1', at: 28.3, to: 29.9, z0: 1.02, z1: 1.07, oy: 60},
-  {id: 'D2', at: 29.9, to: 31.75, z0: 1.03, z1: 1.09, oy: 65},
-  {id: 'G3', at: 31.75, to: 33.2, z0: 1.04, z1: 1.1, oy: 45},
-  {id: 'K1', at: 33.2, to: 34.75, z0: 1, z1: 1.05}, // NOTHING MORE sticker pressed onto the lid
+  {id: 'G1', at: 28.3, to: 29.9, z0: 1, z1: 1.04, oy: 60},
+  {id: 'D2', at: 29.9, to: 31.75, z0: 1, z1: 1.05, oy: 65},
+  {id: 'G3', at: 31.75, to: 33.2, z0: 1, z1: 1.05, oy: 45},
+  {id: 'K1', at: 33.2, to: 34.75, z0: 1, z1: 1.04}, // NOTHING MORE sticker pressed onto the lid
   {id: 'K3', at: 34.75, to: 36.05, z0: 1.02, z1: 1.08}, // match cut: the same logo, sharp, on "brand"
   {id: 'K2', at: 36.05, to: 36.65, z0: 1.08, z1: 1.04},
   {id: 'R1', at: 36.65, to: 37.55, z0: 1.02, z1: 1.07},
@@ -165,7 +165,7 @@ const Validation = ({clean}: {clean: boolean}) => {
 
 const Reveal = () => {
   const f = useCurrentFrame(); if (f < s(37.05)) return null;
-  const k = ramp(f, 37.05, 37.4, inOut); const z = interpolate(f, [s(37.05), 1344], [1.1, 1.2]);
+  const k = ramp(f, 37.05, 37.4, inOut); const z = interpolate(f, [s(37.05), 1344], [1.1, 1.14]);
   const word = ramp(f, 37.2, 38.0, inOut); const leaf = ramp(f, 37.1, 37.9);
   return (
     <AbsoluteFill style={{opacity: k, background: '#14160f'}}>
