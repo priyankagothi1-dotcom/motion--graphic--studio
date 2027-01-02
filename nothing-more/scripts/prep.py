@@ -29,12 +29,14 @@ S={
 "G1":("7787",.30,1.6,.80,.74,.50,.66,0,"garden",""),
 "G2":("7796",10.55,1.5,.60,.72,.50,.70,0,"garden",""),
 "G3":("7785",.10,1.5,.60,.72,.50,.66,0,"garden",""),
-"K1":("7747",8.3,1.1,1,.35,.49,.645,1,"pack",""),
-"K2":("5636",4.45,1.1,.9,.50,.56,.74,1,"plant",""),
+"K1":("7747",6.55,1.6,.62,.47,.60,.53,1,"pack","huesaturation=hue=-8:saturation=-0.28:colors=y,"),
+"K2":("5636",4.45,.9,.9,.50,.56,.74,1,"plant",""),
 "K3":("5634",.15,1.6,.8,.46,.69,.755,1,"plant",""),
 "R1":("5644",1.0,1.1,.8,.64,.62,.76,1,"plant",""),
 "R2":("5647",2.45,5.4,.5,1,.5,.5,1,"hero",""),
 }
+# overhead label shot turned so the NOTHING MORE sticker reads upright
+TURN={"K1":"crop=560:560:150:460,rotate=200*PI/180:bilinear=1,crop=314:560:122:0,"}
 HDR="zscale=t=linear:npl=400,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le,"
 G={ # per-location correction
 "kitchen":"eq=brightness=0.02:contrast=1.06:saturation=0.86,colorbalance=rm=.03:bm=-.02",
@@ -60,8 +62,8 @@ def one(k):
         trf=f"{TMP}/{k}.trf"; run(base+["-an","-vf",f"vidstabdetect=shakiness=6:accuracy=12:result={trf}","-f","null","-"])
         stab=f"vidstabtransform=input={trf}:smoothing=18:maxangle=0.05:zoom=3:optzoom=0:crop=black:interpol=bicubic,"
     x=max(0,min(1-w,cx-w/2)); y=max(0,min(1-w,cy-w/2))
-    vf=(f"{pre}{stab}crop=trunc(iw*{w}/2)*2:trunc(ih*{w}/2)*2:iw*{x}:ih*{y},setpts=(PTS-STARTPTS)/{sp},fps=30,"
-        f"hqdn3d=1.5:1.2:3:3,{ex}{G[g]},{LOOK},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.35:3:3:0,format=yuv420p")
+    vf=(f"{pre}{stab}{TURN.get(k,'')}crop=trunc(iw*{w}/2)*2:trunc(ih*{w}/2)*2:iw*{x}:ih*{y},setpts=(PTS-STARTPTS)/{sp},fps=30,"
+        f"hqdn3d=1.5:1.2:3:3,{ex}{G[g]},{LOOK},{"cas=0.4," if k in TURN else ""}scale={W}:{H}:flags=lanczos,unsharp=5:5:0.35:3:3:0,format=yuv420p")
     run(base+["-an","-vf",vf,"-frames:v",str(round(d*30)),"-c:v","libx264","-preset","veryfast","-crf","15","-g","15","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-color_range","tv",f"{OUT}/{k}.mp4"])
     return k
 with ThreadPoolExecutor(4) as p:

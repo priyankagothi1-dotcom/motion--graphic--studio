@@ -31,9 +31,9 @@ const SHOTS: Shot[] = [
   {id: 'G1', at: 31, to: 32.5, z0: 1.02, z1: 1.07, oy: 60},
   {id: 'G2', at: 32.5, to: 33.75, z0: 1.03, z1: 1.07, oy: 55},
   {id: 'G3', at: 33.75, to: 35, z0: 1.04, z1: 1.1, oy: 45},
-  {id: 'K1', at: 35, to: 36, z0: 1.04, z1: 1.08},
-  {id: 'K2', at: 36, to: 37, z0: 1.08, z1: 1.04},
-  {id: 'K3', at: 37, to: 38.5, z0: 1.02, z1: 1.09},
+  {id: 'K1', at: 35, to: 36.5, z0: 1, z1: 1.05}, // NOTHING MORE sticker pressed onto the lid
+  {id: 'K3', at: 36.5, to: 37.75, z0: 1.02, z1: 1.08}, // match cut: the same logo, sharp
+  {id: 'K2', at: 37.75, to: 38.5, z0: 1.08, z1: 1.04},
   {id: 'R1', at: 38.5, to: 39.6, z0: 1.02, z1: 1.07},
 ];
 

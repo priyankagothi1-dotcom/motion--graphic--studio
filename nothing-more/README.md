@@ -29,3 +29,6 @@ node scripts/srt.mjs
 1. Put the recording in `audio/src/` and set `file` in `src/vo.json`.
 2. For each phrase set `in`/`out` (seconds in the recording). `at` is its place in the film.
 3. Run `scripts/audio.py`, then render. `audio/stems/music_sfx_no_vo.wav` is the mix without a voice.
+
+## Silent delivery
+The delivered films carry a silent audio track. `scripts/silence.sh in.mp4 out.mp4` swaps any export's sound for silence without touching the picture. The line-by-line recording script is `deliverables/Voiceover_Script.md`.

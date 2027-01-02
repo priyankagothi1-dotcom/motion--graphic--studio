@@ -1,5 +1,7 @@
 # Nothing More launch film: source and licence manifest
 
+**The delivered films are silent: no music, clip audio, effects or voice.** The music, sound and voiceover rows below describe the earlier soundtrack, which is kept only as project source.
+
 | Element | Source | Rights |
 |---|---|---|
 | All picture (28 shots from 14 of the 19 clips) | Client uploads: IMG_5634, 5636, 5644, 5647, 6611, 6615, 6635, 6645, 7249, 7293, 7747, 7785, 7787, 7796 | Client-owned. Get written consent from every identifiable person, and from parents for children, before paid use |
