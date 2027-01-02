@@ -30,8 +30,9 @@ const SHOTS: Shot[] = [ // cut to Vibha's recording
   {id: 'G1', at: 28.3, to: 29.9, z0: 1, z1: 1.04, oy: 60},
   {id: 'D2', at: 29.9, to: 31.75, z0: 1, z1: 1.05, oy: 65},
   {id: 'G3', at: 31.75, to: 33.2, z0: 1, z1: 1.05, oy: 45},
-  {id: 'K1', at: 33.2, to: 34.75, z0: 1, z1: 1.04}, // NOTHING MORE sticker pressed onto the lid
-  {id: 'K3', at: 34.75, to: 36.05, z0: 1.02, z1: 1.08}, // match cut: the same logo, sharp, on "brand"
+  {id: 'K0', at: 33.2, to: 34.25, z0: 1, z1: 1.05}, // 4K: the front label going on
+  {id: 'K1', at: 34.25, to: 34.9, z0: 1, z1: 1.03}, // NOTHING MORE sticker pressed onto the lid
+  {id: 'K3', at: 34.9, to: 36.05, z0: 1.02, z1: 1.08}, // match cut: the same logo, sharp, on "brand"
   {id: 'K2', at: 36.05, to: 36.65, z0: 1.08, z1: 1.04},
   {id: 'R1', at: 36.65, to: 37.55, z0: 1.02, z1: 1.07},
 ];

@@ -26,15 +26,16 @@ S={
 "T3":("7249",2.4,.6,1,0.92,0.5,0.52,0,"kitchen",""),
 "T4":("7249",9.25,.6,1,0.92,0.5,0.54,0,"kitchen",""),
 "T5":("7249",12.5,3.15,.78,0.92,0.5,0.5,0,"kitchen",""),
-"G1":("7787",.30,1.6,.80,0.92,0.5,0.56,0,"garden",""),
+"G1":("7787",.25,1.65,1,.76,.50,.66,0,"garden",""),
 "G2":("7796",10.55,1.5,.60,.72,.50,.70,0,"garden",""),
-"G3":("7785",.10,1.5,.60,0.9,0.5,0.58,0,"garden",""),
+"G3":("7785",.05,1.5,1,.74,.50,.66,0,"garden",""),
 "D1":("7784",4.15,2.9,.95,0.84,0.56,0.62,0,"garden",""),
 "D2":("7794",.4,1.9,.9,0.86,0.47,0.62,0,"garden",""),
 "M1":("7293",3.3,1.8,1,.84,.52,.58,1,"fair",""),
 "N1":("6643",.03,1.6,1,.80,.50,.43,1,"day",""),
 "J1":("6621",2.9,1.4,1,.86,.50,.46,1,"sample",""),
 "M2":("7293",8.7,1.5,1,.84,.50,.58,1,"fair",""),
+"K0":("7747b",.45,1.15,1,1,.5,.5,1,"pack","huesaturation=hue=-8:saturation=-0.28:colors=y,"), # 4K original, trimmed
 "K1":("7747",6.55,1.6,.62,0.62,0.655,0.52,1,"pack","huesaturation=hue=-8:saturation=-0.28:colors=y,"),
 "K2":("5636",4.45,.9,.9,.50,.56,.74,1,"plant",""),
 "K3":("5634",.15,1.6,.8,.46,.69,.755,1,"plant",""),
@@ -42,7 +43,7 @@ S={
 "R2":("5647",1.3,7.75,.5,1,.5,.5,1,"hero",""),
 }
 # overhead label shot turned so the NOTHING MORE sticker reads upright
-TURN={"K1":"crop=560:560:150:460,rotate=200*PI/180:bilinear=1,crop=314:560:122:0,"}
+TURN={"K0":"crop=1374:1374:329:1517,rotate=52.5*PI/180:bilinear=1,crop=680:1208:347:83,format=gbrp,split[p][q];[q]gblur=sigma=17[r];[p][r]blend=all_expr='A+(B-A)*clip((Y/H-0.6)/0.06,0,1)',","K1":"crop=560:560:150:460,rotate=200*PI/180:bilinear=1,crop=314:560:122:0,"}
 HDR="zscale=t=linear:npl=400,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le,"
 G={ # per-location correction
 "kitchen":"eq=brightness=0.02:contrast=1.06:saturation=0.86,colorbalance=rm=.03:bm=-.02",
@@ -59,9 +60,9 @@ G={ # per-location correction
 # shared look: soft toe, rolled highlights, warm highs / olive shadows
 LOOK="curves=master='0/0.025 0.25/0.235 0.5/0.505 0.78/0.80 1/0.965',colorbalance=rs=.012:gs=.010:bs=-.018:rh=.018:bh=-.025"
 def run(a): subprocess.run(a,check=True)
-SOFT={"7249","7747","7784","7785","7787","7794","5647"} # 720p copies
+SOFT={"7249","7747","7784","7794","5647"} # 720p copies
 def one(k):
-    c,ss,d,sp,w,cx,cy,st,g,ex=S[k]; f=glob.glob(f"{SRC}/*IMG_{c}.*")[0]; hdr=f.endswith(".mov")
+    c,ss,d,sp,w,cx,cy,st,g,ex=S[k]; f=glob.glob(f"{SRC}/*IMG_{c}.*")[0]; hdr="arib" in subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=color_transfer","-of","csv=p=0",f],capture_output=True,text=True).stdout
     srcd=d*sp+.1; pre=(HDR if hdr else "")
     base=["ffmpeg","-v","error","-y","-threads","2","-ss",str(ss),"-t",str(srcd),"-i",f]
     stab=""
